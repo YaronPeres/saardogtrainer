@@ -332,14 +332,15 @@ footer :focus-visible {
   inset: 0;
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(0, 0, 0) scale(1.06);
-  transition: opacity 0.7s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: opacity 0.55s ease;
+  will-change: opacity;
 }
 
 .snz-story-img.is-active {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .snz-story-shade {

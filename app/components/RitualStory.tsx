@@ -142,7 +142,10 @@ export default function RitualStory() {
   }, [activeStep]);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+
+    const updateActiveStep = () => {
+      rafId = null;
       const windowHeight = window.innerHeight;
       const targetThreshold =
         window.innerWidth < 769 ? windowHeight * 0.62 : windowHeight * 0.5;
@@ -167,46 +170,29 @@ export default function RitualStory() {
       });
 
       if (closestIdx !== -1) {
-        setActiveStep(closestIdx);
+        setActiveStep((prev) => (prev === closestIdx ? prev : closestIdx));
       }
+    };
+
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateActiveStep);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("touchmove", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
     document.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    // IntersectionObserver for native off-main-thread detection on mobile
-    const observers: IntersectionObserver[] = [];
-    if (typeof IntersectionObserver !== "undefined") {
-      chaptersRef.current.forEach((el, index) => {
-        if (!el) return;
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                setActiveStep(index);
-              }
-            }
-          },
-          {
-            rootMargin:
-              window.innerWidth < 769
-                ? "-30% 0px -40% 0px"
-                : "-30% 0px -45% 0px",
-            threshold: 0.1,
-          }
-        );
-        observer.observe(el);
-        observers.push(observer);
-      });
-    }
+    updateActiveStep();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("touchmove", handleScroll);
+      window.removeEventListener("resize", handleScroll);
       document.removeEventListener("scroll", handleScroll);
-      observers.forEach((obs) => obs.disconnect());
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
   }, []);
 
@@ -263,7 +249,7 @@ export default function RitualStory() {
                       muted
                       loop
                       playsInline
-                      preload={idx <= 1 ? "auto" : "metadata"}
+                      preload={idx <= activeStep + 1 ? "auto" : "metadata"}
                       aria-label={step.imageAlt}
                       className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                     />
