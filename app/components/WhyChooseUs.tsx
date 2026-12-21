@@ -88,10 +88,10 @@ export default function WhyChooseUs() {
           <div className="mb-3">
             <GoldUnderlineKicker>למה לעבוד איתי?</GoldUnderlineKicker>
           </div>
-          <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-brown-deepest)] mb-4">
+          <h2 className="serif text-3xl md:text-5xl font-bold text-[#1C1917] tracking-tight mb-4">
             הסיבות שבעלי כלבים בוחרים בי לתהליך
           </h2>
-          <p className="text-base md:text-lg text-[var(--color-brown)] font-normal leading-[1.75]">
+          <p className="text-[15.5px] md:text-[16px] font-normal text-[#4B4640] leading-[1.65]">
             שילוב של ניסיון שטח אמיתי, אבחון מדויק של שורש הבעיה ויחס אישי שמלמד אתכם להוביל את הכלב לבד.
           </p>
         </ScrollReveal>
@@ -116,7 +116,7 @@ export default function WhyChooseUs() {
                       });
                     });
                   }}
-                  className="relative rounded-[var(--radius-xl)] overflow-hidden p-6 sm:p-7 md:p-8 hover:shadow-2xl focus-visible:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 focus-visible:-translate-y-1.5 group flex flex-col justify-between h-full min-h-[380px] scroll-my-[24vh] border border-[var(--color-border-soft)]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
+                  className="relative rounded-[var(--radius-xl)] overflow-hidden p-5 md:p-7 hover:shadow-2xl focus-visible:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 focus-visible:-translate-y-1.5 group flex flex-col justify-between h-full min-h-[380px] scroll-my-[24vh] border border-[var(--color-border-soft)]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
                 >
                   {/* Background Photo with Cinematic Hover Zoom */}
                   <Image
@@ -136,10 +136,10 @@ export default function WhyChooseUs() {
                     <div className="w-12 h-12 rounded-2xl bg-[var(--color-deep-bg)]/80 backdrop-blur-md text-[var(--color-gold)] border border-[var(--color-gold)]/30 group-hover:bg-[var(--color-gold)] group-hover:text-[var(--color-brown-deepest)] group-focus-visible:bg-[var(--color-gold)] group-focus-visible:text-[var(--color-brown-deepest)] flex items-center justify-center mb-6 transition-all duration-300 shadow-md">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="serif text-xl md:text-2xl font-bold text-[var(--color-cream)] mb-3 [text-shadow:0_2px_10px_rgba(0,0,0,0.45)]">
+                    <h3 className="serif text-[22px] md:text-2xl font-bold text-[var(--color-cream)] leading-snug tracking-tight mb-2.5 [text-shadow:0_2px_10px_rgba(0,0,0,0.45)]">
                       {adv.title}
                     </h3>
-                    <p className="text-base text-[var(--color-cream)]/95 font-normal leading-[1.75] [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
+                    <p className="text-[15.5px] md:text-[15px] text-[var(--color-cream)]/85 font-normal leading-[1.65] [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
                       {adv.description}
                     </p>
                   </div>

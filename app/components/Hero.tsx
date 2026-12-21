@@ -118,7 +118,7 @@ export default function Hero() {
 
         {/* Narrative & Dual CTA under hero */}
         <div className="pt-5 pb-2 lg:pt-6 lg:pb-2 text-center max-w-[700px] mx-auto shrink-0">
-          <p className="text-base md:text-[17px] leading-[1.75] text-[var(--color-deep)] mb-6 font-normal">
+          <p className="text-[15.5px] md:text-[16px] leading-[1.65] text-[#4B4640] mb-6 font-normal">
             מפסיקים לנהל בעיות. מתחילים להוביל. אילוף כלבים מקצועי בגישה מאוזנת - בסביבת המחיה הטבעית של הכלב או בפנסיון בוטיק ביתי. טיול רגוע ברצועה רפויה, כניסת אורחים בלי בלגן ובית שקט.
           </p>
 
@@ -127,7 +127,7 @@ export default function Hero() {
               <a href="#contact" className="btn btn-primary text-[15px] !py-3 !px-7">
                 לתיאום שיחת התאמה
               </a>
-              <span className="text-xs text-[var(--color-brown)]/80 mt-2 font-normal max-w-[280px] leading-snug">
+              <span className="text-xs text-[#7C5A3C] mt-2 font-medium max-w-[280px] leading-snug">
                 שיחה טלפונית קצרה ללא התחייבות לבדיקת התאמה לתהליך
               </span>
             </div>

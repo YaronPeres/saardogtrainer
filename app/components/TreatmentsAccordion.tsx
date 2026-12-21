@@ -46,8 +46,7 @@ const MAIN_SERVICES: MainServiceItem[] = [
     title: "אילוף ביתי (תהליך יד ביד)",
     subtitle: "למי שרוצה לקחת חלק פעיל, לתרגל ביום-יום ולהוביל את הכלב בעצמו",
     descriptions: [
-      "תהליך של מפגשים שבועיים אצלכם בבית ובסביבת הטיולים הקבועה שלכם.",
-      "חשוב לדעת: עיקר העבודה והתרגול ביום-יום הוא עליכם, ואני שם כדי להכווין, לדייק ולתת לכם את הכלים הנכונים.",
+      "תהליך של מפגשים שבועיים אצלכם בבית ובסביבת הטיולים הקבועה שלכם. חשוב לדעת: עיקר העבודה והתרגול ביום-יום הוא עליכם, ואני שם כדי להכווין, לדייק ולתת לכם את הכלים הנכונים.",
       "אנחנו בונים יחד סדר יום ברור, פותרים את שורש הבעיות בשגרה האמיתית של הבית - ואני מלמד אתכם צעד-אחר-צעד איך לקרוא את הכלב ולהגיב נכון בכל סיטואציה.",
     ],
     bullets: [
@@ -67,8 +66,7 @@ const MAIN_SERVICES: MainServiceItem[] = [
     subtitle:
       "תהליך אינטנסיבי שבו אני מגיע ועובד ישירות עם הכלב - בלי להוציא אותו מהסביבה הטבעית",
     descriptions: [
-      "מסלול פרימיום שמיועד לבעלים שאין להם את הזמן, הסבלנות או היכולת לעבור בעצמם את שלבי הלימוד הראשונים והמורכבים.",
-      "אני עושה את עבודת הלימוד המרכזית בעצמי מול הכלב, כך שיורד מכם הצורך ללמד אותו את הבסיס - ואני נותן לכם בהדרגה משימות והגדרות ברורות לאיך להתנהל איתו בשגרה.",
+      "מסלול פרימיום שמיועד לבעלים שאין להם את הזמן, הסבלנות או היכולת לעבור בעצמם את שלבי הלימוד הראשונים והמורכבים. אני עושה את עבודת הלימוד המרכזית בעצמי מול הכלב, כך שיורד מכם הצורך ללמד אותו את הבסיס - ואני נותן לכם בהדרגה משימות והגדרות ברורות לאיך להתנהל איתו בשגרה.",
       "היתרון הגדול הוא שהכלב לא יוצא מהבית ונשאר בסביבה הטבעית שלו לאורך כל התהליך. בסיום שלב העבודה שלי, אני מלמד אתכם איך להתנהל איתו נכון ולשמר את התוצאה.",
     ],
     bullets: [
@@ -107,8 +105,7 @@ const MAIN_SERVICES: MainServiceItem[] = [
     subtitle: "פנסיון ביתי ומפוקח במושב מיטב · חצר גדולה ומגודרת",
     descriptions: [
       "פנסיון ביתי עם מספר כלבים מצומצם, שפועל בשיטה של תיחום והפרדה מלאה בין כלבים (מרחב מנוחה ולמידה בטוח).",
-      "שהות רגועה ומפוקחת במצלמות עם תאים ממוזגים, חצר גדולה ומגודרת ופריקת אנרגיה יומיומית.",
-      "מדובר באירוח וניהול נכון ללא אילוף (שילוב תהליך אילוף במהלך השהות יתבצע בתיאום מראש בלבד, בהתאם להתאמה ולזמינות).",
+      "שהות רגועה ומפוקחת במצלמות עם תאים ממוזגים, חצר גדולה ומגודרת ופריקת אנרגיה יומיומית. מדובר באירוח וניהול נכון ללא אילוף (שילוב תהליך אילוף במהלך השהות יתבצע בתיאום מראש בלבד, בהתאם להתאמה ולזמינות).",
     ],
     bullets: [
       "תיחום, הפרדה ופיקוח מלא במצלמות",
@@ -172,10 +169,10 @@ export default function TreatmentsAccordion() {
           <div className="mb-2">
             <GoldUnderlineKicker>מסלולי השירות</GoldUnderlineKicker>
           </div>
-          <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-brown-deepest)] mt-2 mb-3">
+          <h2 className="serif text-3xl md:text-5xl font-bold text-[#1C1917] tracking-tight mt-2 mb-3">
             מסלולי אילוף ופנסיון בוטיק בהתאמה אישית
           </h2>
-          <p className="text-base md:text-lg text-[var(--color-brown)] font-normal leading-[1.75]">
+          <p className="text-[15.5px] md:text-[16px] font-normal text-[#4B4640] leading-[1.65]">
             כל תהליך נבנה סביב צרכי הכלב שלכם והשגרה המשפחתית, ללא פשרות על איכות ומקצועיות.
           </p>
         </ScrollReveal>
@@ -204,33 +201,33 @@ export default function TreatmentsAccordion() {
                   </div>
 
                   {/* Card Body */}
-                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div className="p-5 md:p-7 flex-1 flex flex-col h-full">
                     <div>
-                      <h3 className="serif text-2xl sm:text-[26px] font-bold text-[var(--color-brown-deepest)] mb-2 leading-snug">
+                      <h3 className="serif text-[22px] md:text-2xl font-bold text-[#1C1917] leading-snug tracking-tight">
                         {item.title}
                       </h3>
-                      <p className="text-[15px] text-[var(--color-brown)] font-semibold mb-5 leading-relaxed">
+                      <p className="text-sm font-medium text-[#7C5A3C] mt-1.5 mb-4 leading-relaxed">
                         {item.subtitle}
                       </p>
-                      <div className="space-y-3 mb-6">
+                      <div className="space-y-2.5">
                         {item.descriptions.map((para, pIdx) => (
                           <p
                             key={pIdx}
-                            className="text-base text-[var(--color-deep)] font-normal leading-[1.75]"
+                            className="text-[15.5px] md:text-[15px] font-normal text-[#4B4640] leading-[1.65]"
                           >
                             {para}
                           </p>
                         ))}
                       </div>
 
-                      <ul className="space-y-3 mb-7 pt-5 border-t border-[var(--color-border-soft)]">
+                      <ul className="bg-[#FAF7F2] rounded-xl p-4 mt-5 border border-[#EAE3D9]/80 space-y-2.5">
                         {item.bullets.map((bullet, bIdx) => (
                           <li
                             key={bIdx}
-                            className="flex items-start gap-2.5 text-[15px] sm:text-base text-[var(--color-deep)] font-normal leading-[1.65]"
+                            className="flex items-start gap-2.5 text-[14.5px] font-medium text-[#292524] leading-snug"
                           >
                             <Check
-                              className="w-[18px] h-[18px] text-[var(--color-gold)] shrink-0 mt-1"
+                              className="w-[17px] h-[17px] text-[#7C5A3C] shrink-0 mt-0.5"
                               strokeWidth={2.4}
                               aria-hidden="true"
                             />
@@ -240,17 +237,19 @@ export default function TreatmentsAccordion() {
                       </ul>
                     </div>
 
-                    <a
-                      href={`https://wa.me/972528248872?text=${encodeURIComponent(
-                        item.whatsappMessage
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary w-full text-[15px] py-3.5 justify-center"
-                    >
-                      <span>{item.ctaText}</span>
-                      <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                    </a>
+                    <div className="mt-auto pt-5">
+                      <a
+                        href={`https://wa.me/972528248872?text=${encodeURIComponent(
+                          item.whatsappMessage
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary w-full text-[15px] py-3.5 justify-center"
+                      >
+                        <span>{item.ctaText}</span>
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
                 </article>
               </StaggerItem>
@@ -260,7 +259,7 @@ export default function TreatmentsAccordion() {
 
         {/* Tier 2: 4 Secondary Services (Compact 2x2 grid) */}
         <div className="mt-14 pt-10 border-t border-[var(--color-border-medium)]">
-          <h3 className="serif text-2xl md:text-3xl font-bold text-[var(--color-brown-deepest)] text-center mb-6">
+          <h3 className="serif text-2xl md:text-3xl font-bold text-[#1C1917] tracking-tight text-center mb-6">
             שירותים משלימים והתמחויות
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
@@ -269,20 +268,20 @@ export default function TreatmentsAccordion() {
               return (
                 <article
                   key={service.id}
-                  className="bg-white/90 rounded-2xl p-5 sm:p-6 border border-[var(--color-border-medium)] shadow-xs hover:shadow-md transition-shadow flex items-start gap-4"
+                  className="bg-white/90 rounded-2xl p-5 md:p-6 border border-[#EAE3D9] shadow-xs hover:shadow-md transition-shadow flex items-start gap-4"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[var(--color-warm)] border border-[var(--color-gold)]/30 text-[var(--color-brown)] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-11 h-11 rounded-xl bg-[#FAF7F2] border border-[#EAE3D9] text-[#7C5A3C] flex items-center justify-center shrink-0 mt-0.5">
                     <IconComp className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="serif text-xl font-bold text-[var(--color-brown-deepest)] mb-2 leading-snug">
+                    <h4 className="serif text-lg md:text-xl font-bold text-[#1C1917] leading-snug tracking-tight mb-1.5">
                       {service.title}
                     </h4>
                     <div className="space-y-2.5">
                       {service.descriptions.map((para, pIdx) => (
                         <p
                           key={pIdx}
-                          className="text-base text-[var(--color-deep)] font-normal leading-[1.75]"
+                          className="text-[15.5px] md:text-[15px] font-normal text-[#4B4640] leading-[1.65]"
                         >
                           {para}
                         </p>

@@ -115,10 +115,10 @@ export default function FAQAccordion() {
           <div className="mb-3">
             <GoldUnderlineKicker>מידע וייעוץ מקצועי</GoldUnderlineKicker>
           </div>
-          <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-brown-deepest)] mb-4">
+          <h2 className="serif text-3xl md:text-5xl font-bold text-[#1C1917] tracking-tight mb-4">
             שאלות נפוצות ותשובות
           </h2>
-          <p className="text-base md:text-lg text-[var(--color-brown)] font-normal leading-[1.75]">
+          <p className="text-[15.5px] md:text-[16px] font-normal text-[#4B4640] leading-[1.65]">
             כל מה שחשוב לדעת לפני שמתחילים תהליך אילוף או שוהים בפנסיון הבוטיק.
           </p>
         </ScrollReveal>
@@ -144,7 +144,7 @@ export default function FAQAccordion() {
                   aria-controls={`faq-answer-${item.id}`}
                   className="w-full text-right p-5 md:p-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brown)] focus-visible:ring-inset rounded-2xl"
                 >
-                  <span className="serif text-lg font-bold text-[var(--color-brown-deepest)] leading-snug">
+                  <span className="serif text-[17px] md:text-lg font-bold text-[#1C1917] leading-snug tracking-tight">
                     {item.question}
                   </span>
                   <div
@@ -163,7 +163,7 @@ export default function FAQAccordion() {
                     id={`faq-answer-${item.id}`}
                     role="region"
                     aria-labelledby={`faq-btn-${item.id}`}
-                    className="px-5 pb-6 pt-3.5 md:px-6 md:pb-6 space-y-3 text-base text-[var(--color-deep)] font-normal leading-[1.75] border-t border-[var(--color-border-soft)]/60 animate-fadeIn"
+                    className="px-5 pb-5 pt-3.5 md:px-6 md:pb-6 space-y-2.5 text-[15.5px] md:text-[15px] font-normal text-[#4B4640] leading-[1.65] border-t border-[#EAE3D9]/70 animate-fadeIn"
                   >
                     {item.answers.map((para, pIdx) => (
                       <p key={pIdx}>{para}</p>
@@ -177,7 +177,7 @@ export default function FAQAccordion() {
 
         {/* Extra Contact Help */}
         <div className="mt-12 text-center">
-          <p className="text-[15px] text-[var(--color-brown)] font-normal mb-3">
+          <p className="text-sm font-medium text-[#7C5A3C] mb-3">
             לא מצאתם תשובה לשאלה שלכם?
           </p>
           <a

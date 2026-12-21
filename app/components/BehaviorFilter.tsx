@@ -183,10 +183,10 @@ export default function BehaviorFilter() {
           <div className="mb-3">
             <GoldUnderlineKicker>אבחון אינטראקטיבי</GoldUnderlineKicker>
           </div>
-          <h2 className="serif text-3xl md:text-4xl font-bold text-[var(--color-brown-deepest)] mb-3">
+          <h2 className="serif text-3xl md:text-4xl font-bold text-[#1C1917] tracking-tight mb-3">
             באיזה אתגר אתם נתקלים כיום עם הכלב?
           </h2>
-          <p className="text-base text-[var(--color-brown)] font-normal leading-[1.75]">
+          <p className="text-[15.5px] md:text-[15px] font-normal text-[#4B4640] leading-[1.65]">
             בחרו את הסיטואציה שמתארת אתכם בצורה הטובה ביותר, וגלו את הדרך המדויקת לפתרון:
           </p>
         </ScrollReveal>
@@ -313,22 +313,22 @@ export default function BehaviorFilter() {
             </div>
 
             {/* Content & Action */}
-            <div className="p-6 relative">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="caption text-[var(--color-gold)] font-bold">
+            <div className="p-5 md:p-7 relative">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span className="text-sm font-medium text-[#7C5A3C]">
                   {currentOption.badge}
                 </span>
               </div>
 
-              <h3 className="serif text-2xl font-bold text-[var(--color-brown-deepest)] mb-3.5 leading-snug">
+              <h3 className="serif text-[22px] md:text-2xl font-bold text-[#1C1917] leading-snug tracking-tight mb-3">
                 {currentOption.title}
               </h3>
 
-              <div className="space-y-3 mb-6">
+              <div className="space-y-2.5 mb-5">
                 {currentOption.insights.map((para, pIdx) => (
                   <p
                     key={pIdx}
-                    className="text-base text-[var(--color-deep)] font-normal leading-[1.75]"
+                    className="text-[15.5px] md:text-[15px] font-normal text-[#4B4640] leading-[1.65]"
                   >
                     {para}
                   </p>
@@ -336,12 +336,12 @@ export default function BehaviorFilter() {
               </div>
 
               {/* Service & Action Bar */}
-              <div className="pt-5 border-t border-[var(--color-border-soft)] flex flex-col items-stretch gap-4">
+              <div className="pt-4 border-t border-[#EAE3D9] flex flex-col items-stretch gap-4">
                 <div>
-                  <div className="text-xs text-[var(--color-brown)] font-semibold mb-1">
+                  <div className="text-xs font-medium text-[#7C5A3C] mb-1">
                     שירות מומלץ:
                   </div>
-                  <div className="text-[15px] sm:text-base font-bold text-[var(--color-brown-deepest)] leading-relaxed">
+                  <div className="text-[14.5px] font-semibold text-[#292524] leading-snug">
                     {currentOption.recommendedService}
                   </div>
                 </div>
@@ -463,17 +463,17 @@ export default function BehaviorFilter() {
               </div>
 
               {/* Card Content & Action Column */}
-              <div className="p-6 lg:p-7 flex-1 flex flex-col justify-between relative">
+              <div className="p-5 md:p-7 flex-1 flex flex-col justify-between relative">
                 <div>
-                  <h3 className="serif text-2xl font-bold text-[var(--color-brown-deepest)] mb-3.5 leading-snug">
+                  <h3 className="serif text-[22px] md:text-2xl font-bold text-[#1C1917] leading-snug tracking-tight mb-3">
                     {currentOption.title}
                   </h3>
 
-                  <div className="space-y-3 mb-6">
+                  <div className="space-y-2.5 mb-5">
                     {currentOption.insights.map((para, pIdx) => (
                       <p
                         key={pIdx}
-                        className="text-base text-[var(--color-deep)] font-normal leading-[1.75]"
+                        className="text-[15.5px] md:text-[15px] font-normal text-[#4B4640] leading-[1.65]"
                       >
                         {para}
                       </p>
@@ -482,12 +482,12 @@ export default function BehaviorFilter() {
                 </div>
 
                 {/* Service & Action Bar */}
-                <div className="pt-5 border-t border-[var(--color-border-soft)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                <div className="pt-4 border-t border-[#EAE3D9] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                   <div>
-                    <div className="text-xs text-[var(--color-brown)] font-semibold mb-1">
+                    <div className="text-xs font-medium text-[#7C5A3C] mb-1">
                       שירות מומלץ:
                     </div>
-                    <div className="text-[15px] sm:text-base font-bold text-[var(--color-brown-deepest)] leading-relaxed">
+                    <div className="text-[14.5px] font-semibold text-[#292524] leading-snug">
                       {currentOption.recommendedService}
                     </div>
                   </div>

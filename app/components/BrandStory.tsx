@@ -41,12 +41,12 @@ export default function BrandStory() {
               </div>
 
               {/* Main Headline */}
-              <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-cream)] leading-tight mb-6">
+              <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-cream)] leading-tight tracking-tight mb-6">
                 אילוף, תקשורת, תוצאות - בגובה העיניים ועם גבולות ברורים
               </h2>
 
               {/* Paragraphs */}
-              <div className="space-y-4 text-base md:text-[17px] text-[var(--color-cream)]/95 font-normal leading-[1.75] mb-8">
+              <div className="space-y-3 text-[15.5px] md:text-[15px] text-[var(--color-cream)]/85 font-normal leading-[1.65] mb-8">
                 <p>
                   נעים מאוד - אני <strong className="text-[var(--color-gold)] font-medium">סער איזנבוים</strong>. החיבור שלי לכלבים התחיל כאהבה גדולה, והפך למקצוע שלמדתי והתמחיתי בו לעומק. היום אני מאלף כלבים מוסמך בגישה מאוזנת עם 3 שנות ניסיון וליווי של 185+ כלבים - מגורים ועד מקרים מורכבים.
                 </p>
@@ -66,7 +66,7 @@ export default function BrandStory() {
                   </div>
                   <div>
                     <div className="serif text-lg font-bold text-[var(--color-cream)]">גישה מאוזנת</div>
-                    <div className="text-xs text-[var(--color-warm)]">תקשורת, גבולות ותוצאות</div>
+                    <div className="text-xs text-[var(--color-gold-soft)]/90 font-medium">תקשורת, גבולות ותוצאות</div>
                   </div>
                 </div>
 
@@ -76,7 +76,7 @@ export default function BrandStory() {
                   </div>
                   <div>
                     <div className="serif text-lg font-bold text-[var(--color-cream)]">3 שנות ניסיון</div>
-                    <div className="text-xs text-[var(--color-warm)]">185+ כלבים שליוויתי</div>
+                    <div className="text-xs text-[var(--color-gold-soft)]/90 font-medium">185+ כלבים שליוויתי</div>
                   </div>
                 </div>
 
@@ -86,7 +86,7 @@ export default function BrandStory() {
                   </div>
                   <div>
                     <div className="serif text-lg font-bold text-[var(--color-cream)]">מגורים ועד מקרי קצה</div>
-                    <div className="text-xs text-[var(--color-warm)]">ניסיון בכל רמות המורכבות</div>
+                    <div className="text-xs text-[var(--color-gold-soft)]/90 font-medium">ניסיון בכל רמות המורכבות</div>
                   </div>
                 </div>
               </div>

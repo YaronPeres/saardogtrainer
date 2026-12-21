@@ -208,10 +208,10 @@ export default function RitualStory() {
           <div className="mb-3">
             <GoldUnderlineKicker>מתודולוגיית העבודה</GoldUnderlineKicker>
           </div>
-          <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-brown-deepest)] mb-4">
+          <h2 className="serif text-3xl md:text-5xl font-bold text-[#1C1917] tracking-tight mb-4">
             תהליך 4 השלבים לרוגע ולתקשורת בריאה
           </h2>
-          <p className="text-base md:text-lg text-[var(--color-brown)] font-normal leading-[1.75]">
+          <p className="text-[15.5px] md:text-[16px] font-normal text-[#4B4640] leading-[1.65]">
             אני לא מלמד רק פקודות יבשות. אני בונה עבורכם שפה משותפת, מסגרת ברורה ומערכת יחסים של אמון, הובלה וביטחון ביניכם לבין הכלב.
           </p>
         </ScrollReveal>
@@ -307,25 +307,25 @@ export default function RitualStory() {
                   </div>
 
                   {/* Title & Subtitle */}
-                  <h3 className="serif text-2xl md:text-3xl font-bold text-[var(--color-brown-deepest)] mb-2">
+                  <h3 className="serif text-[22px] md:text-2xl font-bold text-[#1C1917] leading-snug tracking-tight">
                     {step.title}
                   </h3>
-                  <div className="text-[15px] font-semibold text-[var(--color-gold)] mb-4 flex items-center gap-2">
+                  <div className="text-sm font-medium text-[#7C5A3C] mt-1.5 mb-4 flex items-center gap-2">
                     <IconComp className="w-4 h-4 shrink-0" />
                     <span>{step.subtitle}</span>
                   </div>
 
                   {/* Description */}
-                  <p className="text-base text-[var(--color-deep)] leading-[1.75] mb-6 font-normal">
+                  <p className="text-[15.5px] md:text-[15px] font-normal text-[#4B4640] leading-[1.65] mb-5">
                     {step.description}
                   </p>
 
                   {/* Key Highlights */}
-                  <div className="bg-white/75 backdrop-blur-xs rounded-2xl p-5 border border-[var(--color-border-soft)] space-y-3">
+                  <div className="bg-[#FAF7F2] rounded-xl p-4 border border-[#EAE3D9] space-y-2.5">
                     {step.highlights.map((highlight, hIdx) => (
                       <div key={hIdx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-[18px] h-[18px] text-[var(--color-brown)] mt-1 shrink-0" />
-                        <span className="text-[15px] md:text-base text-[var(--color-deep)] font-normal leading-[1.65]">
+                        <CheckCircle2 className="w-[17px] h-[17px] text-[#7C5A3C] mt-0.5 shrink-0" />
+                        <span className="text-[14.5px] font-medium text-[#292524] leading-snug">
                           {highlight}
                         </span>
                       </div>

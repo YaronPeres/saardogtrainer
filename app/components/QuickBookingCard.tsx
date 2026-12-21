@@ -55,7 +55,7 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
           style={{ background: "#482C1A" }}
         >
             {/* Form Column */}
-          <div className="relative z-10 order-1 p-6 sm:p-7 md:p-10 lg:p-12 text-[var(--color-cream)] flex flex-col justify-center">
+          <div className="relative z-10 order-1 p-5 sm:p-7 md:p-10 lg:p-12 text-[var(--color-cream)] flex flex-col justify-center">
             <div className="caption text-[var(--color-gold)] text-[10px] md:text-[11px] mb-3">
               יצירת קשר ותיאום שיחה
             </div>
@@ -64,7 +64,7 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
               לא בטוחים מה מתאים לכם?
             </h2>
 
-            <p className="text-base leading-[1.75] mb-6 text-[var(--color-cream)]/90 font-normal">
+            <p className="text-[15.5px] md:text-[15px] leading-[1.65] mb-6 text-[var(--color-cream)]/85 font-normal">
               השאירו פרטים ואחזור אליכם בהקדם - או צרו קשר ישיר בוואטסאפ או בטלפון לשיחת התאמה קצרה ללא התחייבות (052-8248872).
             </p>
 

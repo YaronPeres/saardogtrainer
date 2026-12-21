@@ -312,7 +312,7 @@ export default function TestimonialsMarquee() {
             <GoldUnderlineKicker>סיפורי הצלחה והמלצות</GoldUnderlineKicker>
           </div>
 
-          <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-brown-deepest)] mb-4">
+          <h2 className="serif text-3xl md:text-5xl font-bold text-[#1C1917] tracking-tight mb-4">
             מה אומרים בעלי הכלבים?
           </h2>
 
@@ -329,7 +329,7 @@ export default function TestimonialsMarquee() {
             </span>
           </div>
 
-          <p className="text-base text-[var(--color-brown)] font-normal leading-[1.75]">
+          <p className="text-[15.5px] md:text-[15px] text-[#4B4640] font-normal leading-[1.65]">
             הקשר ההדוק, השקט והביטחון שבעלי הכלבים זוכים בהם הם ההוכחה הטובה ביותר לתוצאות.
           </p>
         </ScrollReveal>
