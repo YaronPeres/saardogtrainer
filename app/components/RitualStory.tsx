@@ -27,12 +27,12 @@ const RITUAL_STEPS: StepItem[] = [
     stepNum: "01",
     label: "שלב ראשון",
     title: "אבחון והיכרות מעמיקה",
-    subtitle: "הקשבה לפני פעולה",
+    subtitle: "ממפים את מקור הבעיה",
     description:
-      "כל תהליך מתחיל בפגישת אבחון מקיפה בסביבה הטבעית של הכלב או במתחם שלנו. אנחנו ממפים את הטריגרים, בוחנים את שפת הגוף, ומבינים את הדינמיקה המדויקת של המשפחה.",
+      "כל תהליך מתחיל בפגישת אבחון מקיפה בסביבה הטבעית של הכלב. אני בוחן את המפגש בדלת, קורא את שפת הגוף, ומתמקד בזיהוי מקור הבעיה - האם מדובר בהתנהלות הבעלים, אופי הכלב, התנהגות נרכשת או מטען גנטי.",
     highlights: [
       "מיפוי דפוסי התנהגות וטריגרים יומיומיים",
-      "הבנת צרכי הגזע והאנרגיה הייחודית של הכלב",
+      "הבנת צרכי הכלב והדינמיקה המשפחתית בבית",
       "הגדרת מטרות מציאותיות וברורות לתהליך",
     ],
     imageSrc: "/images/processvids/1_poster.webp",
@@ -49,9 +49,9 @@ const RITUAL_STEPS: StepItem[] = [
     title: "בניית תוכנית עבודה מותאמת אישית",
     subtitle: "אין Copy-Paste",
     description:
-      "אין שני כלבים זהים ואין שתי משפחות זהות. אנחנו בונים תוכנית אישית המותאמת לאורח החיים שלכם – באילוף ביתי של מפגשים שבועיים או במסלול אילוף בפנסיון.",
+      "אין שני כלבים זהים ואין שתי משפחות זהות. אני בונה תוכנית אישית המותאמת לאופי הכלב ולאורח החיים שלכם - במסלול אילוף ביתי, פנסיון אילוף אצלכם בבית, או אילוף בפנסיון.",
     highlights: [
-      "עבודה בגישה מאוזנת המותאמת לאופי הכלב",
+      "עבודה בגישה מאוזנת המותאמת למקור הבעיה ולאופי הכלב",
       "משימות ברורות, סדר יום וסיכום כתוב + וידאו",
       "בניית תקשורת ברורה, גבולות וביטחון",
     ],
@@ -69,7 +69,7 @@ const RITUAL_STEPS: StepItem[] = [
     title: "אימון מעשי, פריקת אנרגיה וליווי שוטף",
     subtitle: "תרגול מעשי בשטח ובסביבה הטבעית",
     description:
-      "אימון מעשי במתחם המאובזר במושב מיטב (חצרות מגודרות ומרחב בטוח) או בסביבת המגורים שלכם. הכלב לומד גבולות בריאים, פוקוס, משמעת ורוגע לצד פריקת אנרגיה מבוקרת.",
+      "אימון מעשי במתחם הפנסיון במושב מיטב (חצר גדולה ומגודרת ומרחב בטוח) או בסביבת המגורים שלכם. הכלב לומד פוקוס, משמעת ורוגע לצד פריקת אנרגיה מבוקרת.",
     highlights: [
       "תרגול מול גירויים אמיתיים עד ליציבות בשטח",
       "סרטוני תיעוד ועדכונים שוטפים בוואטסאפ",
@@ -89,11 +89,11 @@ const RITUAL_STEPS: StepItem[] = [
     title: "הטמעה, ליווי ביתי ושקט ארוך טווח",
     subtitle: "העברת המושכות לידיים שלכם",
     description:
-      "ההצלחה האמיתית נמדדת בשקט שלכם בבית. אנחנו מעבירים לכם את הכלים והביטחון להמשיך להנהיג את הכלב בקלות, ונשארים זמינים לכל שאלה או התלבטות גם חודשים לאחר מכן.",
+      "ההצלחה האמיתית נמדדת בשקט שלכם בבית. אני מעביר לכם את הכלים והביטחון להמשיך להוביל את הכלב בקלות, ומלווה אתכם בשאלות והתלבטויות לשימור התוצאה.",
     highlights: [
       "מפגש סיכום ותרגול מקיף של בני הבית עם הכלב",
       "ארגז כלים לתחזוקה שוטפת במצבים משתנים",
-      "זמינות ישירה בוואטסאפ לליווי והתייעצות עתידית",
+      "ליווי ומענה לשאלות והתלבטויות לשימור התוצאה",
     ],
     imageSrc: "/images/processvids/4_poster.webp",
     videoSrc: "/images/processvids/4.mp4",
@@ -200,20 +200,19 @@ export default function RitualStory() {
     <section
       id="process"
       className="relative py-20 md:py-28 bg-[var(--color-cream)] border-t border-[var(--color-border-soft)]"
-      aria-label="תהליך העבודה שלנו"
+      aria-label="תהליך העבודה שלי"
     >
       <div className="snz-container">
         {/* Section Header */}
         <ScrollReveal className="max-w-2xl mx-auto text-center mb-12 md:mb-16">
           <div className="mb-3">
-            <GoldUnderlineKicker>מתודולוגיית הטיפול</GoldUnderlineKicker>
+            <GoldUnderlineKicker>מתודולוגיית העבודה</GoldUnderlineKicker>
           </div>
           <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-brown-deepest)] mb-4">
             תהליך 4 השלבים לרוגע ולתקשורת בריאה
           </h2>
-          <p className="text-base md:text-lg text-[var(--color-brown)] font-light leading-relaxed">
-            אנחנו לא מלמדים רק פקודות יבשות. אנחנו יוצרים שפה משותפת ומערכת יחסים של אמון, 
-            הבנה וביטחון ביניכם לבין הכלב שלכם.
+          <p className="text-base md:text-lg text-[var(--color-brown)] font-normal leading-[1.75]">
+            אני לא מלמד רק פקודות יבשות. אני בונה עבורכם שפה משותפת, מסגרת ברורה ומערכת יחסים של אמון, הובלה וביטחון ביניכם לבין הכלב.
           </p>
         </ScrollReveal>
 
@@ -294,7 +293,7 @@ export default function RitualStory() {
                       handleStepFocus(idx, chaptersRef.current[idx]);
                     }
                   }}
-                  className={`snz-chapter scroll-my-[30vh] p-4 sm:p-6 -mx-2 sm:-mx-6 rounded-3xl transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-cream)] ${
+                  className={`snz-chapter scroll-my-[30vh] p-5 sm:p-6 -mx-2 sm:-mx-6 rounded-3xl transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-cream)] ${
                     isActive ? "is-active" : ""
                   }`}
                 >
@@ -311,22 +310,22 @@ export default function RitualStory() {
                   <h3 className="serif text-2xl md:text-3xl font-bold text-[var(--color-brown-deepest)] mb-2">
                     {step.title}
                   </h3>
-                  <div className="text-sm font-medium text-[var(--color-gold)] mb-4 flex items-center gap-1.5">
-                    <IconComp className="w-4 h-4" />
+                  <div className="text-[15px] font-semibold text-[var(--color-gold)] mb-4 flex items-center gap-2">
+                    <IconComp className="w-4 h-4 shrink-0" />
                     <span>{step.subtitle}</span>
                   </div>
 
                   {/* Description */}
-                  <p className="text-base text-[var(--color-deep)] leading-relaxed mb-6 font-light">
+                  <p className="text-base text-[var(--color-deep)] leading-[1.75] mb-6 font-normal">
                     {step.description}
                   </p>
 
                   {/* Key Highlights */}
-                  <div className="bg-white/70 backdrop-blur-xs rounded-2xl p-5 border border-[var(--color-border-soft)] space-y-2.5">
+                  <div className="bg-white/75 backdrop-blur-xs rounded-2xl p-5 border border-[var(--color-border-soft)] space-y-3">
                     {step.highlights.map((highlight, hIdx) => (
                       <div key={hIdx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[var(--color-brown)] mt-1 shrink-0" />
-                        <span className="text-xs md:text-sm text-[var(--color-deep)] leading-snug">
+                        <CheckCircle2 className="w-[18px] h-[18px] text-[var(--color-brown)] mt-1 shrink-0" />
+                        <span className="text-[15px] md:text-base text-[var(--color-deep)] font-normal leading-[1.65]">
                           {highlight}
                         </span>
                       </div>

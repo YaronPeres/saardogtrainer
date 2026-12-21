@@ -3,11 +3,11 @@
 import Image from "next/image";
 import { 
   UserCheck, 
-  Home, 
-  Trees, 
-  Video, 
   Sliders, 
-  PhoneCall 
+  Compass, 
+  Award, 
+  ShieldCheck, 
+  Video 
 } from "lucide-react";
 import {
   GoldUnderlineKicker,
@@ -20,7 +20,6 @@ interface AdvantageItem {
   id: string;
   icon: typeof UserCheck;
   title: string;
-  subtitle: string;
   description: string;
   imageSrc: string;
 }
@@ -29,56 +28,50 @@ const ADVANTAGES: AdvantageItem[] = [
   {
     id: "personal-attention",
     icon: UserCheck,
-    title: "מנוהל ע״י מאלף מקצועי",
-    subtitle: "כל התהליכים מבוצעים אישית ע״י סער איזנבוים",
+    title: "עבודה ישירה מולי - מתחילת התהליך ועד סופו",
     description:
-      "סער מלווה אתכם ואת הכלב באופן אישי – מאלף מוסמך עם ניסיון עשיר באילוף, חינוך גורים וטיפול בבעיות התנהגות.",
+      "כל אבחון, מפגש ותרגול מבוצעים אישית על ידי, סער. אין העברת כלבים למאלפים מתחילים ואין תחלופת מדריכים.",
     imageSrc: "/images/advantages/personal-attention.webp",
-  },
-  {
-    id: "safe-compound",
-    icon: Home,
-    title: "מתחם בטוח, ממוזג ומפוקח",
-    subtitle: "תאים מאווררים וחצרות גדולות ומגודרות",
-    description:
-      "בפנסיון במיטב הכלב נהנה מכלובי אילוף ממוזגים (מרחב מנוחה ולמידה בטוח), מצלמות פיקוח, יציאות מסודרות, זמן מנוחה וסדר יום קבוע.",
-    imageSrc: "/images/advantages/safe-compound.webp",
-  },
-  {
-    id: "small-capacity",
-    icon: Trees,
-    title: "פחות כלבים – יותר תשומת לב",
-    subtitle: "אירוח מוקפד במספר כלבים מצומצם",
-    description:
-      "מספר מצומצם של כלבים בפנסיון כדי להבטיח לכל כלב מעקב צמוד, יחס אישי, השקעה מלאה ופריקת אנרגיה מותאמת.",
-    imageSrc: "/images/advantages/small-capacity.webp",
-  },
-  {
-    id: "daily-video-updates",
-    icon: Video,
-    title: "עדכונים שוטפים בזמן אמת",
-    subtitle: "סרטונים, תמונות ודיווחים ישירות אליכם",
-    description:
-      "אתה שקט גם כשהכלב רחוק – עדכונים יומיים של תהליך העבודה, הפריקה והמנוחה בוואטסאפ.",
-    imageSrc: "/images/advantages/daily-video-updates.webp",
   },
   {
     id: "tailored-plan",
     icon: Sliders,
-    title: "יחס אישי – אין 'Copy-Paste'",
-    subtitle: "כל תוכנית נבנית לאופי הכלב והמשפחה",
+    title: "התאמה אישית מלאה",
     description:
-      "התאמה אישית מלאה לכל סוג, גיל ובעיית התנהגות – כולל כלבים מאתגרים (חרדות, תוקפנות, רכושנות, קפיצות).",
+      "אין שבלונות ואין שחור ולבן. כל תוכנית עבודה נבנית ספציפית לאופי הכלב, לדינמיקה בבית ולמטרות שלכם.",
     imageSrc: "/images/advantages/tailored-plan.webp",
   },
   {
-    id: "ongoing-support",
-    icon: PhoneCall,
-    title: "לא רק שמירה – גם תהליך וליווי",
-    subtitle: "כל השירותים במקום אחד עם ליווי בהמשך",
+    id: "root-cause",
+    icon: Compass,
+    title: "מטפלים בשורש הבעיה, לא בסימפטום",
     description:
-      "אפשרות לשלב פנסיון חופשה עם אילוף מקצועי במחיר מוזל, ומענה לשאלות והכוונה גם לאחר סיום התהליך.",
+      "אני לא מחפש \"לכבות שריפות\" נקודתיות. באבחון אני ממפה מה באמת מייצר את ההתנהגות, ובונה פתרון שמחזיק לאורך זמן.",
+    imageSrc: "/images/advantages/safe-compound.webp",
+  },
+  {
+    id: "be-an-owner",
+    icon: Award,
+    title: "מלמד אתכם \"להיות בעלים\"",
+    description:
+      "המטרה שלי היא לא רק שהכלב יקשיב לי, אלא להעביר אליכם את הכלים, הביטחון והיכולת להוביל אותו לבד בכל סיטואציה.",
+    imageSrc: "/images/advantages/small-capacity.webp",
+  },
+  {
+    id: "all-complexities",
+    icon: ShieldCheck,
+    title: "ניסיון עם כל סוגי הכלבים והמורכבויות",
+    description:
+      "מגורים וחינוך בסיסי ועד בעיות התנהגות מאתגרות: ריאקטיביות, חרדות, רכושנות, פחדים ותוקפנות.",
     imageSrc: "/images/advantages/ongoing-support.webp",
+  },
+  {
+    id: "ongoing-support",
+    icon: Video,
+    title: "ליווי צמוד ומענה לשימור התוצאה",
+    description:
+      "סרטוני תיעוד, משימות ברורות ומענה לשאלות והתלבטויות בוואטסאפ כדי שתדעו לשמר את התוצאה בשגרה.",
+    imageSrc: "/images/advantages/daily-video-updates.webp",
   },
 ];
 
@@ -87,19 +80,19 @@ export default function WhyChooseUs() {
     <section
       id="why-us"
       className="py-20 md:py-28 bg-[var(--color-cream)] border-t border-[var(--color-border-soft)]"
-      aria-label="למה לבחור בסער איזנבוים"
+      aria-label="למה לעבוד איתי"
     >
       <div className="snz-container">
         {/* Header */}
         <ScrollReveal className="max-w-2xl mx-auto text-center mb-12 md:mb-16">
           <div className="mb-3">
-            <GoldUnderlineKicker>היתרונות שלנו</GoldUnderlineKicker>
+            <GoldUnderlineKicker>למה לעבוד איתי?</GoldUnderlineKicker>
           </div>
           <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-brown-deepest)] mb-4">
-            למה הורים לכלבים בוחרים בנו שוב ושוב?
+            הסיבות שבעלי כלבים בוחרים בי לתהליך
           </h2>
-          <p className="text-base md:text-lg text-[var(--color-brown)] font-light leading-relaxed">
-            השילוב הייחודי בין מומחיות התנהגותית עמוקה, מרחב כפרי פתוח ויחס אישי בגובה העיניים.
+          <p className="text-base md:text-lg text-[var(--color-brown)] font-normal leading-[1.75]">
+            שילוב של ניסיון שטח אמיתי, אבחון מדויק של שורש הבעיה ויחס אישי שמלמד אתכם להוביל את הכלב לבד.
           </p>
         </ScrollReveal>
 
@@ -112,7 +105,7 @@ export default function WhyChooseUs() {
                 <article
                   tabIndex={0}
                   role="region"
-                  aria-label={`${adv.title} - ${adv.subtitle}`}
+                  aria-label={adv.title}
                   onFocus={(e) => {
                     const target = e.currentTarget;
                     requestAnimationFrame(() => {
@@ -123,7 +116,7 @@ export default function WhyChooseUs() {
                       });
                     });
                   }}
-                  className="relative rounded-[var(--radius-xl)] overflow-hidden p-7 md:p-8 hover:shadow-2xl focus-visible:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 focus-visible:-translate-y-1.5 group flex flex-col justify-between h-full min-h-[380px] scroll-my-[24vh] border border-[var(--color-border-soft)]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
+                  className="relative rounded-[var(--radius-xl)] overflow-hidden p-6 sm:p-7 md:p-8 hover:shadow-2xl focus-visible:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 focus-visible:-translate-y-1.5 group flex flex-col justify-between h-full min-h-[380px] scroll-my-[24vh] border border-[var(--color-border-soft)]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
                 >
                   {/* Background Photo with Cinematic Hover Zoom */}
                   <Image
@@ -143,13 +136,10 @@ export default function WhyChooseUs() {
                     <div className="w-12 h-12 rounded-2xl bg-[var(--color-deep-bg)]/80 backdrop-blur-md text-[var(--color-gold)] border border-[var(--color-gold)]/30 group-hover:bg-[var(--color-gold)] group-hover:text-[var(--color-brown-deepest)] group-focus-visible:bg-[var(--color-gold)] group-focus-visible:text-[var(--color-brown-deepest)] flex items-center justify-center mb-6 transition-all duration-300 shadow-md">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="serif text-xl md:text-2xl font-bold text-[var(--color-cream)] mb-1.5 [text-shadow:0_2px_10px_rgba(0,0,0,0.45)]">
+                    <h3 className="serif text-xl md:text-2xl font-bold text-[var(--color-cream)] mb-3 [text-shadow:0_2px_10px_rgba(0,0,0,0.45)]">
                       {adv.title}
                     </h3>
-                    <div className="text-xs text-[var(--color-gold-soft)] font-medium mb-3 [text-shadow:0_1px_4px_rgba(0,0,0,0.4)]">
-                      {adv.subtitle}
-                    </div>
-                    <p className="text-sm text-[var(--color-cream)]/90 font-light leading-relaxed [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
+                    <p className="text-base text-[var(--color-cream)]/95 font-normal leading-[1.75] [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
                       {adv.description}
                     </p>
                   </div>

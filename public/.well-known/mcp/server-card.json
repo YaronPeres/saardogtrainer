@@ -1,0 +1,60 @@
+{
+  "name": "saardogtrainer",
+  "title": "סער אילוף כלבים | Saar Dog Trainer",
+  "version": "1.0.0",
+  "protocolVersion": "2025-11-25",
+  "description": "Balanced dog training and boutique supervised dog boarding in Moshav Meitav, Afula, and the Jezreel Valley, Israel. Static site exposing read-only documentation resources and client-side WebMCP tools.",
+  "serverInfo": {
+    "name": "saardogtrainer",
+    "title": "סער אילוף כלבים | Saar Dog Trainer",
+    "version": "1.0.0"
+  },
+  "endpoint": "https://saardogtrainer.co.il/",
+  "transport": {
+    "type": "webmcp",
+    "endpoint": "https://saardogtrainer.co.il/"
+  },
+  "capabilities": {
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "resources": [
+    {
+      "uri": "https://saardogtrainer.co.il/llms.txt",
+      "name": "llms.txt",
+      "description": "Concise overview of services, process, service areas, and contact details for AI agents.",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://saardogtrainer.co.il/index.md",
+      "name": "Homepage (Markdown)",
+      "description": "Full 2027 Hebrew homepage copy in clean Markdown.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://saardogtrainer.co.il/sitemap.xml",
+      "name": "Sitemap",
+      "description": "XML sitemap with build-time lastmod timestamps.",
+      "mimeType": "application/xml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_services",
+      "description": "Return the catalog of dog training and boutique boarding services, service areas, and contact details."
+    },
+    {
+      "name": "diagnose_dog_challenge",
+      "description": "Get an initial behavioral insight and recommended service for a dog challenge category (pulling, puppy, anxiety, reactivity, barking, boarding, custom)."
+    },
+    {
+      "name": "request_consultation",
+      "description": "Prepare a consultation request (שיחת התאמה) and return a pre-filled WhatsApp booking URL and direct contact details."
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
 import { GoldUnderlineKicker, ScrollReveal } from "./ScrollMotion";
 
 interface TestimonialItem {
@@ -13,29 +14,6 @@ interface TestimonialItem {
   rating: number;
   date: string;
   quote: string;
-}
-
-function GoogleColorIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="#4285F4"
-        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-      />
-      <path
-        fill="#34A853"
-        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-      />
-      <path
-        fill="#EA4335"
-        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-      />
-    </svg>
-  );
 }
 
 const TESTIMONIALS_COL_1: TestimonialItem[] = [
@@ -238,16 +216,22 @@ function ReviewCard({
       <div>
         {/* Rating stars & Quote Icon */}
         <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-1 text-[var(--color-gold)]">
-            {[...Array(item.rating)].map((_, i) => (
-              <Star key={i} className="w-3.5 h-3.5 fill-[var(--color-gold)]" />
-            ))}
-          </div>
-          <Quote className="w-5 h-5 text-[var(--color-gold-soft)] opacity-60" />
+          <span
+            className="text-[var(--color-gold)] text-[14px] leading-none tracking-[0.14em]"
+            aria-label={`דירוג ${item.rating} מתוך 5`}
+          >
+            {"★".repeat(item.rating)}
+          </span>
+          <span
+            className="serif text-2xl leading-none text-[var(--color-gold-soft)] opacity-60 select-none"
+            aria-hidden="true"
+          >
+            ״
+          </span>
         </div>
 
         {/* Quote text */}
-        <blockquote className="serif text-[16px] leading-[1.6] text-[var(--color-brown-deepest)] mb-4 italic">
+        <blockquote className="serif text-[16px] leading-[1.75] text-[var(--color-brown-deepest)] mb-4 italic">
           ״{item.quote}״
         </blockquote>
       </div>
@@ -293,7 +277,14 @@ function ReviewCard({
           className="inline-flex items-center gap-1.5 text-[11px] text-[var(--color-brown-deepest)] font-medium px-2.5 py-1 rounded-full bg-white/95 border border-[var(--color-border-soft)] hover:border-[var(--color-gold)] hover:bg-[var(--color-warm)] focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] shadow-xs transition-all shrink-0 group/btn"
           aria-label={`צפייה בביקורת של ${item.author} ב-Google`}
         >
-          <GoogleColorIcon className="w-3.5 h-3.5 shrink-0" />
+          <img
+            src="/images/googleLogo.svg"
+            alt=""
+            width={14}
+            height={14}
+            className="w-3.5 h-3.5 shrink-0"
+            aria-hidden="true"
+          />
           <span>ביקורת מאומתת</span>
         </a>
       </div>
@@ -302,6 +293,12 @@ function ReviewCard({
 }
 
 export default function TestimonialsMarquee() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <section
       id="reviews"
@@ -316,7 +313,7 @@ export default function TestimonialsMarquee() {
           </div>
 
           <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-brown-deepest)] mb-4">
-            מה אומרים ההורים של הכלבים?
+            מה אומרים בעלי הכלבים?
           </h2>
 
           <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-4 sm:px-5 py-2.5 rounded-2xl sm:rounded-full bg-white/90 shadow-sm border border-[var(--color-border-medium)] mb-4 max-w-full">
@@ -332,8 +329,8 @@ export default function TestimonialsMarquee() {
             </span>
           </div>
 
-          <p className="text-sm md:text-base text-[var(--color-brown)] font-light">
-            הקשר ההדוק, השקט והביטחון שמשפחות זוכות בהם הם ההוכחה הטובה ביותר לעבודה המשותפת שלנו.
+          <p className="text-base text-[var(--color-brown)] font-normal leading-[1.75]">
+            הקשר ההדוק, השקט והביטחון שבעלי הכלבים זוכים בהם הם ההוכחה הטובה ביותר לתוצאות.
           </p>
         </ScrollReveal>
 
@@ -342,32 +339,35 @@ export default function TestimonialsMarquee() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 h-full items-start">
             {/* Column 1: scroll-up */}
             <div className="flex flex-col gap-6 scroll-up hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
-              {TESTIMONIALS_COL_1.map((item, idx) => (
+              {(isMounted ? TESTIMONIALS_COL_1 : TESTIMONIALS_COL_1.slice(0, 2)).map((item, idx) => (
                 <ReviewCard key={`col1-${idx}`} item={item} />
               ))}
-              {TESTIMONIALS_COL_1.map((item, idx) => (
-                <ReviewCard key={`col1-dup-${idx}`} item={item} isDuplicate />
-              ))}
+              {isMounted &&
+                TESTIMONIALS_COL_1.map((item, idx) => (
+                  <ReviewCard key={`col1-dup-${idx}`} item={item} isDuplicate />
+                ))}
             </div>
 
             {/* Column 2: scroll-down (hidden on small mobile, visible on md+) */}
             <div className="hidden md:flex flex-col gap-6 scroll-down hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
-              {TESTIMONIALS_COL_2.map((item, idx) => (
+              {(isMounted ? TESTIMONIALS_COL_2 : TESTIMONIALS_COL_2.slice(0, 2)).map((item, idx) => (
                 <ReviewCard key={`col2-${idx}`} item={item} />
               ))}
-              {TESTIMONIALS_COL_2.map((item, idx) => (
-                <ReviewCard key={`col2-dup-${idx}`} item={item} isDuplicate />
-              ))}
+              {isMounted &&
+                TESTIMONIALS_COL_2.map((item, idx) => (
+                  <ReviewCard key={`col2-dup-${idx}`} item={item} isDuplicate />
+                ))}
             </div>
 
             {/* Column 3: scroll-up-slow (visible on lg+) */}
             <div className="hidden lg:flex flex-col gap-6 scroll-up-slow hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
-              {TESTIMONIALS_COL_3.map((item, idx) => (
+              {(isMounted ? TESTIMONIALS_COL_3 : TESTIMONIALS_COL_3.slice(0, 2)).map((item, idx) => (
                 <ReviewCard key={`col3-${idx}`} item={item} />
               ))}
-              {TESTIMONIALS_COL_3.map((item, idx) => (
-                <ReviewCard key={`col3-dup-${idx}`} item={item} isDuplicate />
-              ))}
+              {isMounted &&
+                TESTIMONIALS_COL_3.map((item, idx) => (
+                  <ReviewCard key={`col3-dup-${idx}`} item={item} isDuplicate />
+                ))}
             </div>
           </div>
         </div>

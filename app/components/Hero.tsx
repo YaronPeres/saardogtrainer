@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowLeft, Star, ShieldCheck, HeartHandshake } from "lucide-react";
+import { ArrowLeft, Star, Award, HeartHandshake } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -58,7 +58,7 @@ export default function Hero() {
           {/* Top Row / Kicker */}
           <div className="relative z-10">
             <div className="caption text-[var(--color-gold-soft)] text-[11px] md:text-[12px] mb-3 [text-shadow:0_2px_8px_rgba(0,0,0,0.6)]">
-              סער מאלף כלבים · מושב מיטב, עפולה והעמקים
+              סער אילוף כלבים · עפולה, עמק יזרעאל והעמקים
             </div>
             <h1 className="serif text-[clamp(40px,7vw,82px)] leading-[1.04] m-0 text-[var(--color-cream)] font-normal max-w-[720px] [text-shadow:0_2px_14px_rgba(0,0,0,0.6)]">
               <span className="block">תקשורת ברורה.</span>
@@ -91,21 +91,23 @@ export default function Hero() {
 
               {/* Badge 2 */}
               <div className="glass-strip rounded-xl px-3.5 py-2 md:px-4 md:py-2.5 text-[var(--color-cream)] flex items-center gap-2">
-                <ShieldCheck size={16} className="text-[var(--color-gold)]" />
+                <Award size={16} className="text-[var(--color-gold)] shrink-0" />
                 <span className="serif text-[15px] md:text-[16px] font-medium">
-                  פנסיון בוטיק ממוזג
+                  3 שנות ניסיון
                 </span>
+                <span className="text-[var(--color-gold-soft)]/70" aria-hidden="true">·</span>
                 <span className="text-[10px] md:text-[11px] text-[var(--color-gold-soft)] tracking-wider">
-                  במושב מיטב
+                  185+ כלבים שליוויתי
                 </span>
               </div>
 
               {/* Badge 3 */}
               <div className="glass-strip rounded-xl px-3.5 py-2 md:px-4 md:py-2.5 text-[var(--color-cream)] flex items-center gap-2">
-                <HeartHandshake size={16} className="text-[var(--color-gold)]" />
+                <HeartHandshake size={16} className="text-[var(--color-gold)] shrink-0" />
                 <span className="serif text-[15px] md:text-[16px] font-medium">
                   100% יחס אישי
                 </span>
+                <span className="text-[var(--color-gold-soft)]/70" aria-hidden="true">·</span>
                 <span className="text-[10px] md:text-[11px] text-[var(--color-gold-soft)] tracking-wider">
                   ללא Copy-Paste
                 </span>
@@ -116,16 +118,19 @@ export default function Hero() {
 
         {/* Narrative & Dual CTA under hero */}
         <div className="pt-5 pb-2 lg:pt-6 lg:pb-2 text-center max-w-[700px] mx-auto shrink-0">
-          <p className="text-[15px] md:text-[17px] leading-[1.7] text-[var(--color-deep)] mb-5 lg:mb-6 font-normal">
-            אילוף כלבים מקצועי בסביבת המחיה הטבעית או בפנסיון בוטיק ממוזג
-            ומפוקח. חינוך גורים, פתרון בעיות התנהגות מורכבות, וליווי שמחזיר את
-            הביטחון, ההבנה והרוגע לכל המשפחה.
+          <p className="text-base md:text-[17px] leading-[1.75] text-[var(--color-deep)] mb-6 font-normal">
+            מפסיקים לנהל בעיות. מתחילים להוביל. אילוף כלבים מקצועי בגישה מאוזנת - בסביבת המחיה הטבעית של הכלב או בפנסיון בוטיק ביתי. טיול רגוע ברצועה רפויה, כניסת אורחים בלי בלגן ובית שקט.
           </p>
 
-          <div className="flex flex-wrap gap-3.5 justify-center items-center">
-            <a href="#contact" className="btn btn-primary text-[15px] !py-3 !px-7">
-              קבעו שיחת אבחון חינם
-            </a>
+          <div className="flex flex-col sm:flex-row gap-3.5 justify-center items-center sm:items-start">
+            <div className="flex flex-col items-center">
+              <a href="#contact" className="btn btn-primary text-[15px] !py-3 !px-7">
+                לתיאום שיחת התאמה
+              </a>
+              <span className="text-xs text-[var(--color-brown)]/80 mt-2 font-normal max-w-[280px] leading-snug">
+                שיחה טלפונית קצרה ללא התחייבות לבדיקת התאמה לתהליך
+              </span>
+            </div>
             <a
               href="#services"
               className="btn btn-outline text-[15px] !py-3 !px-6"

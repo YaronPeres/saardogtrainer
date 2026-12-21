@@ -7,7 +7,6 @@ import {
   Dog,
   ShieldAlert,
   Home,
-  Baby,
   CalendarCheck,
   Volume2,
   ChevronDown,
@@ -25,9 +24,8 @@ interface BehaviorOption {
   icon: typeof Dog;
   badge: string;
   title: string;
-  insight: string;
+  insights: string[];
   recommendedService: string;
-  timeframe: string;
   whatsappMessage: string;
   imageSrc: string;
 }
@@ -36,122 +34,117 @@ const BEHAVIOR_OPTIONS: BehaviorOption[] = [
   {
     id: "pulling",
     pillLabel: "מושך ומשתולל ברצועה",
-    shortLabel: "מושך ברצועה",
-    categoryTag: "בטיולים",
+    shortLabel: "מושך ומשתולל ברצועה",
+    categoryTag: "איכות טיול והובלה",
     icon: Dog,
-    badge: "איכות טיול ואיזון",
+    badge: "איכות טיול והובלה",
     title: "הטיול הפך למלחמת כוחות ולא לחוויה מהנה?",
-    insight:
-      "משיכה ברצועה נובעת לרוב מעודף עוררות, חוסר תקשורת והיעדר הנהגה ברורה מול גירויים ברחוב. במקום מאבק, אנחנו מלמדים את הכלב ללכת ברפיון וקשר עין רגוע.",
-    recommendedService: "סדרת אילוף ביתי או אילוף בפנסיון",
-    timeframe: "תהליך מותאם אישית לכל כלב",
-    whatsappMessage: "היי סער, הכלב שלי מושך מאוד ברצועה בטיולים ואשמח לקבל ייעוץ",
+    insights: [
+      "משיכה ברצועה נובעת לרוב מעודף עוררות, חוסר תקשורת והיעדר הובלה ברורה מול גירויים ברחוב.",
+      "במקום מאבק יומיומי, אני מלמד אתכם להוביל את הכלב ולהיות בעלים ברורים - כך שהכלב לומד ללכת ברפיון ובקשר עין רגוע מול כל גירוי.",
+    ],
+    recommendedService:
+      "נקבע בהתאמה אישית באבחון (אילוף ביתי / פנסיון אילוף אצלכם בבית / פנסיון אילוף)",
+    whatsappMessage: "היי סער, הכלב שלי מושך מאוד ברצועה בטיולים ואשמח לתאם שיחת התאמה",
     imageSrc: "/images/behavior/pulling.webp",
   },
   {
     id: "puppy",
     pillLabel: "גור חדש בבית",
     shortLabel: "גור חדש בבית",
-    categoryTag: "חינוך גורים",
+    categoryTag: "חינוך מונע ויסודות",
     icon: Dog,
     badge: "חינוך מונע ויסודות",
-    title: "בונים הרגלים נכונים מגיל צעיר – לפני שנוצרות בעיות",
-    insight:
-      "החודשים הראשונים הם חלון ההזדמנויות הקריטי ביותר בחיי הגור: גמילה מצרכים, נשכנות גורים, הרגלה לכלוב טיסה או תיחום, וחשיפה סביבתית נכונה שתמנע פחדים עתידיים.",
-    recommendedService: "תוכנית חינוך גורים מקיפה",
-    timeframe: "ליווי צמוד מהשבוע הראשון בבית",
-    whatsappMessage: "היי סער, הצטרף אלינו גור חדש למשפחה ונשמח להתחיל חינוך נכון",
+    title: "בונים הרגלים נכונים מגיל צעיר - לפני שנוצרות בעיות",
+    insights: [
+      "החודשים הראשונים הם חלון ההזדמנויות הקריטי ביותר בחיי הגור: גמילה מצרכים, נשכנות גורים, מניעת הרס בבית, לימוד רגיעה, הרגלה לכלוב אילוף או תיחום, וחשיפה סביבתית מבוקרת שתמנע פחדים עתידיים.",
+    ],
+    recommendedService: "ליווי בבית הלקוח - תוכנית חינוך גורים מהיסוד",
+    whatsappMessage: "היי סער, הצטרף אליי גור חדש ואשמח לתאם שיחת התאמה",
     imageSrc: "/images/behavior/puppy.webp",
   },
   {
     id: "anxiety",
-    pillLabel: "חרדת נטישה והרס בבית",
-    shortLabel: "חרדת נטישה והרס",
-    categoryTag: "בבית לבד",
+    pillLabel: "חרדת נטישה, קשיי היפרדות והרס בבית",
+    shortLabel: "חרדת נטישה, קשיי היפרדות והרס בבית",
+    categoryTag: "שקט נפשי וביטחון",
     icon: Home,
     badge: "שקט נפשי וביטחון",
     title: "הכלב לא מסוגל להישאר לבד ללא בכי, יבבות או כרסום?",
-    insight:
-      "חרדת נטישה אינה 'פינוק' אלא מצוקה אמיתית של בדידות וחוסר עצמאות. התהליך כולל בניית ביטחון הדרגתית, שינוי טקסי עזיבה ולימוד שהייה רגועה לבד.",
-    recommendedService: "טיפול התנהגותי מעמיק בסביבה הביתית",
-    timeframe: "תהליך הדרגתי מותאם לקצב הכלב",
-    whatsappMessage: "היי סער, לכלב שלי יש חרדת נטישה וקשה לו להישאר לבד, אשמח לעזרה",
+    insights: [
+      "לא כל בכי או כרסום לבד בבית הוא חרדת נטישה קיצונית - ברוב המקרים מדובר בתלותיות, חוסר מסגרת או קשיי היפרדות.",
+      "התהליך כולל בניית ביטחון הדרגתית, שינוי טקסי עזיבה ולימוד שהייה רגועה לבד ובתיחום.",
+    ],
+    recommendedService:
+      "נקבע בהתאמה אישית באבחון (אילוף ביתי / פנסיון אילוף אצלכם בבית / פנסיון אילוף)",
+    whatsappMessage: "היי סער, לכלב שלי יש קשיי היפרדות / חרדת נטישה ואשמח לתאם שיחת התאמה",
     imageSrc: "/images/behavior/anxiety.webp",
   },
   {
     id: "reactivity",
     pillLabel: "תוקפנות או נביחות על כלבים",
-    shortLabel: "תוקפנות ונביחות",
-    categoryTag: "ריאקטיביות",
+    shortLabel: "תוקפנות או נביחות על כלבים",
+    categoryTag: "שיקום ואיזון התנהגותי",
     icon: ShieldAlert,
     badge: "שיקום ואיזון התנהגותי",
-    title: "נמנעים מלפגוש כלבים אחרים ברחוב מתוך מתח?",
-    insight:
-      "ריאקטיביות (תגובתיות יתר) מונעת כמעט תמיד מתוך חוסר ביטחון, פחד או מגננה. אנחנו מפרקים את הרגישות לטריגרים במרחב מבוקר ומלמדים חלופות התנהגותיות רגועות.",
-    recommendedService: "פנסיון אילוף או סדרת מפגשים אינטנסיבית",
-    timeframe: "תוכנית שלבים הדרגתית",
-    whatsappMessage: "היי סער, הכלב שלי תגובתי ונובח על כלבים ברחוב, מעוניין בייעוץ",
+    title: "נמנעים מטיולים או ממפגשים עם כלבים אחרים ברחוב?",
+    insights: [
+      "כדי לפתור ריאקטיביות מהשורש, אני בוחן באבחון את מקור הבעיה - התנהלות הבעלים, אופי הכלב, התנהגות נרכשת או מטען גנטי.",
+      "כך אני מפרק את הרגישות לטריגרים במרחב מבוקר ומלמד חלופות התנהגותיות רגועות.",
+    ],
+    recommendedService:
+      "נקבע בהתאמה אישית באבחון (אילוף ביתי / פנסיון אילוף אצלכם בבית / פנסיון אילוף)",
+    whatsappMessage: "היי סער, הכלב שלי תגובתי ונובח על כלבים ברחוב, אשמח לתאם שיחת התאמה",
     imageSrc: "/images/behavior/reactivity.webp",
   },
   {
     id: "barking",
     pillLabel: "נביחות בלתי פוסקות על הדלת",
-    shortLabel: "נביחות על הדלת",
-    categoryTag: "בדלת וברעש",
+    shortLabel: "נביחות בלתי פוסקות על הדלת",
+    categoryTag: "פתרון בעיות התנהגות",
     icon: Volume2,
     badge: "פתרון בעיות התנהגות",
-    title: "כל צלצול פעמון או שליח בדלת מקפיץ את כל הבית?",
-    insight:
-      "תסמונת הדוור ונביחות מוגזמות בבית נובעות לרוב מחוסר בגבולות ברורים וסדר יום. באבחון שורש הבעיה ובניית תוכנית אישית עובדים על גבולות ורוגע מול צלצולים ואורחים.",
-    recommendedService: "אילוף ביתי ופתרון בעיות התנהגות",
-    timeframe: "תהליך דינמי של מפגשים שבועיים",
-    whatsappMessage: "היי סער, הכלב נובח בלי סוף על כל דלת ורעש, אשמח לפתרון",
+    title: "כל צלצול פעמון, שליח או רעש מבחוץ מקפיץ את כל הבית?",
+    insights: [
+      "תסמונת הדוור ונביחות מוגזמות בבית נובעות לרוב מחוסר בגבולות ברורים, היעדר מסגרת והתנהלות לא נכונה בבית.",
+      "באבחון מקור הבעיה ובניית תוכנית אישית עובדים על שליטה ורוגע מול צלצולים, רעשים ואורחים.",
+    ],
+    recommendedService:
+      "נקבע בהתאמה אישית באבחון (אילוף ביתי / פנסיון אילוף אצלכם בבית / פנסיון אילוף)",
+    whatsappMessage: "היי סער, הכלב נובח בלי סוף על הדלת ועל רעשים, אשמח לתאם שיחת התאמה",
     imageSrc: "/images/behavior/barking.webp",
-  },
-  {
-    id: "baby",
-    pillLabel: "תינוק חדש בדרך למשפחה",
-    shortLabel: "תינוק חדש במשפחה",
-    categoryTag: "משפחה מתרחבת",
-    icon: Baby,
-    badge: "הכנה למשפחה מתרחבת",
-    title: "מכינים את הכלב לתוספת המשמחת בהרמוניה ובבטיחות",
-    insight:
-      "הכנסת תינוק משנה את הריחות, הקולות וסדר היום. אנחנו מכינים את הכלב מראש לחפצים חדשים, לעגלה, לבכי ולחלוקת תשומת הלב – כדי שהמפגש הראשון יהיה רגוע ובטוח.",
-    recommendedService: "הכנה מוקדמת לקראת לידה והרמוניה משפחתית",
-    timeframe: "מומלץ להתחיל בחודשים 6-7 להריון",
-    whatsappMessage: "היי סער, אנחנו מצפים לתינוק חדש ורוצים להכין את הכלב בצורה בטוחה",
-    imageSrc: "/images/behavior/baby.webp",
   },
   {
     id: "boarding",
     pillLabel: "צריכים פנסיון לחופשה / טיסה",
-    shortLabel: "פנסיון לחופשה / טיסה",
-    categoryTag: "חופשות וטיסות",
+    shortLabel: "צריכים פנסיון לחופשה / טיסה",
+    categoryTag: "פנסיון חופשה מפוקח",
     icon: CalendarCheck,
-    badge: "פנסיון חופשה ואילוף",
-    title: "חופשה בראש שקט – לכלב ולך",
-    insight:
-      "שהות בטוחה, רגועה ומפוקחת במצלמות במושב מיטב עם תאים ממוזגים ומאווררים, חצרות גדולות ומגודרות, משחקים ופריקת אנרגיה. כולל עדכונים שוטפים בוואטסאפ, וניתן לשלב תהליך אילוף במחיר מוזל.",
-    recommendedService: "פנסיון חופשה במושב מיטב",
-    timeframe: "פחות כלבים – יותר תשומת לב",
+    badge: "פנסיון חופשה מפוקח",
+    title: "חופשה בראש שקט - לכלב ולך",
+    insights: [
+      "פנסיון ביתי, בטוח ומפוקח במצלמות במושב מיטב - עם תיחום והפרדה מלאה בין כלבים (מרחב מנוחה ולמידה בטוח), חצר גדולה ומגודרת, תאים ממוזגים ומאווררים ופריקת אנרגיה מבוקרת.",
+      "כולל עדכונים שוטפים בוואטסאפ.",
+    ],
+    recommendedService: "פנסיון בוטיק לחופשה במושב מיטב (מותנה באבחון התאמה)",
     whatsappMessage: "היי סער, מעוניין לבדוק זמינות לפנסיון חופשה",
     imageSrc: "/images/behavior/boarding.webp",
   },
   {
     id: "custom",
     pillLabel: "אתגר אחר / שילוב התנהגויות",
-    shortLabel: "אתגר אחר / מקרה מיוחד",
-    categoryTag: "אבחון אישי",
+    shortLabel: "אתגר אחר / שילוב התנהגויות",
+    categoryTag: "אבחון מקיף ומענה מותאם",
     icon: Sparkles,
     badge: "אבחון מקיף ומענה מותאם",
-    title: "הכלב שלכם הוא עולם ומלואו – וכל אתגר פתיר",
-    insight:
-      "רכושנות על אוכל וצעצועים, פחד מרעשים ונפצים, פחד מזרים, חרדה מנסיעות ברכב, או שילוב של כמה התנהגויות יחד? כלבים הם יצורים מורכבים ולא תמיד נכנסים למשבצת בודדת. סער מגיע אליכם לאבחון יסודי של שורש הבעיה בביתכם ובונה תוכנית עבודה מותאמת אישית.",
-    recommendedService: "מפגש אבחון התנהגותי מקיף ובניית תוכנית אישית",
-    timeframe: "פגישה מעמיקה של 1.5–2 שעות + ליווי שוטף",
+    title: "הכלב שלכם הוא עולם ומלואו - וכל אתגר פתיר",
+    insights: [
+      "רכושנות על אוכל וצעצועים, פחד מרעשים ונפצים, פחד מזרים, חרדה מנסיעות ברכב, או שילוב של כמה התנהגויות יחד?",
+      "אני מגיע אליכם לפגישת אבחון יסודית למיפוי מקור הבעיה בביתכם ובונה תוכנית עבודה מותאמת אישית.",
+    ],
+    recommendedService: "פגישת אבחון התנהגותי מקיפה (שעה-שעה וחצי) ובניית תוכנית אישית",
     whatsappMessage:
-      "היי סער, יש לי אתגר עם הכלב שלא מופיע ברשימה (או שילוב של כמה דברים), ואשמח לתאם שיחת ייעוץ",
+      "היי סער, יש לי אתגר עם הכלב שלא מופיע ברשימה (או שילוב של כמה דברים), ואשמח לתאם שיחת התאמה",
     imageSrc: "/images/behavior/custom.webp",
   },
 ];
@@ -193,7 +186,7 @@ export default function BehaviorFilter() {
           <h2 className="serif text-3xl md:text-4xl font-bold text-[var(--color-brown-deepest)] mb-3">
             באיזה אתגר אתם נתקלים כיום עם הכלב?
           </h2>
-          <p className="text-sm md:text-base text-[var(--color-brown)] font-light">
+          <p className="text-base text-[var(--color-brown)] font-normal leading-[1.75]">
             בחרו את הסיטואציה שמתארת אתכם בצורה הטובה ביותר, וגלו את הדרך המדויקת לפתרון:
           </p>
         </ScrollReveal>
@@ -325,26 +318,30 @@ export default function BehaviorFilter() {
                 <span className="caption text-[var(--color-gold)] font-bold">
                   {currentOption.badge}
                 </span>
-                <span className="text-xs px-3 py-1 rounded-full bg-[var(--color-warm)] text-[var(--color-brown-dark)] font-medium">
-                  {currentOption.timeframe}
-                </span>
               </div>
 
-              <h3 className="serif text-xl sm:text-2xl font-bold text-[var(--color-brown-deepest)] mb-2.5 leading-snug">
+              <h3 className="serif text-2xl font-bold text-[var(--color-brown-deepest)] mb-3.5 leading-snug">
                 {currentOption.title}
               </h3>
 
-              <p className="text-sm text-[var(--color-deep)] font-light leading-relaxed mb-6">
-                {currentOption.insight}
-              </p>
+              <div className="space-y-3 mb-6">
+                {currentOption.insights.map((para, pIdx) => (
+                  <p
+                    key={pIdx}
+                    className="text-base text-[var(--color-deep)] font-normal leading-[1.75]"
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
 
               {/* Service & Action Bar */}
               <div className="pt-5 border-t border-[var(--color-border-soft)] flex flex-col items-stretch gap-4">
                 <div>
-                  <div className="text-xs text-[var(--color-brown)] font-medium mb-0.5">
-                    המסלול המומלץ:
+                  <div className="text-xs text-[var(--color-brown)] font-semibold mb-1">
+                    שירות מומלץ:
                   </div>
-                  <div className="text-sm font-bold text-[var(--color-brown-deepest)]">
+                  <div className="text-[15px] sm:text-base font-bold text-[var(--color-brown-deepest)] leading-relaxed">
                     {currentOption.recommendedService}
                   </div>
                 </div>
@@ -355,9 +352,9 @@ export default function BehaviorFilter() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-gold text-xs sm:text-sm px-6 py-3.5 flex items-center justify-center gap-2 shadow-sm w-full"
+                  className="btn btn-gold text-[15px] px-6 py-3.5 flex items-center justify-center gap-2 shadow-sm w-full"
                 >
-                  <span>התייעצו עם סער על המקרה</span>
+                  <span>לתיאום שיחת התאמה</span>
                   <ArrowLeft className="w-4 h-4" />
                 </a>
               </div>
@@ -374,7 +371,7 @@ export default function BehaviorFilter() {
           <div className="col-span-5 flex flex-col gap-2">
             <div className="text-xs font-bold text-[var(--color-brown-dark)] mb-1 px-1 flex items-center justify-between">
               <span>רשימת האתגרים לבחירה:</span>
-              <span className="text-[11px] text-[var(--color-gold)] font-medium">8 תרחישים</span>
+              <span className="text-[11px] text-[var(--color-gold)] font-medium">{BEHAVIOR_OPTIONS.length} תרחישים</span>
             </div>
             {BEHAVIOR_OPTIONS.map((opt) => {
               const isSelected = opt.id === selectedId;
@@ -468,28 +465,29 @@ export default function BehaviorFilter() {
               {/* Card Content & Action Column */}
               <div className="p-6 lg:p-7 flex-1 flex flex-col justify-between relative">
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs px-3 py-1 rounded-full bg-[var(--color-warm)] text-[var(--color-brown-dark)] font-medium">
-                      {currentOption.timeframe}
-                    </span>
-                  </div>
-
-                  <h3 className="serif text-xl lg:text-2xl font-bold text-[var(--color-brown-deepest)] mb-2.5 leading-snug">
+                  <h3 className="serif text-2xl font-bold text-[var(--color-brown-deepest)] mb-3.5 leading-snug">
                     {currentOption.title}
                   </h3>
 
-                  <p className="text-sm text-[var(--color-deep)] font-light leading-relaxed mb-6">
-                    {currentOption.insight}
-                  </p>
+                  <div className="space-y-3 mb-6">
+                    {currentOption.insights.map((para, pIdx) => (
+                      <p
+                        key={pIdx}
+                        className="text-base text-[var(--color-deep)] font-normal leading-[1.75]"
+                      >
+                        {para}
+                      </p>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Service & Action Bar */}
                 <div className="pt-5 border-t border-[var(--color-border-soft)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                   <div>
-                    <div className="text-xs text-[var(--color-brown)] font-medium mb-0.5">
-                      המסלול המומלץ:
+                    <div className="text-xs text-[var(--color-brown)] font-semibold mb-1">
+                      שירות מומלץ:
                     </div>
-                    <div className="text-sm font-bold text-[var(--color-brown-deepest)]">
+                    <div className="text-[15px] sm:text-base font-bold text-[var(--color-brown-deepest)] leading-relaxed">
                       {currentOption.recommendedService}
                     </div>
                   </div>
@@ -500,9 +498,9 @@ export default function BehaviorFilter() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-gold text-xs md:text-sm px-5 py-2.5 flex items-center justify-center gap-2 shrink-0 shadow-sm"
+                    className="btn btn-gold text-sm px-5 py-3 flex items-center justify-center gap-2 shrink-0 shadow-sm"
                   >
-                    <span>התייעצו עם סער</span>
+                    <span>לתיאום שיחת התאמה</span>
                     <ArrowLeft className="w-4 h-4" />
                   </a>
                 </div>

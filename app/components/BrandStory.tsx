@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Award, ShieldCheck, Heart, MapPin } from "lucide-react";
+import { Award, ShieldCheck, Heart } from "lucide-react";
 import { GoldUnderlineKicker, ScrollReveal } from "./ScrollMotion";
 
 export default function BrandStory() {
@@ -9,7 +9,7 @@ export default function BrandStory() {
     <section
       id="about"
       className="relative py-24 md:py-32 bg-[var(--color-deep-bg)] text-[var(--color-cream)] overflow-hidden"
-      aria-label="אודות סער איזנבוים והפילוסופיה המקצועית"
+      aria-label="מי אני והגישה שלי - סער אילוף כלבים"
     >
       {/* Subtle background ambient light */}
       <div className="absolute top-1/4 -right-20 w-96 h-96 bg-[var(--color-gold)]/10 rounded-full blur-3xl pointer-events-none" />
@@ -22,7 +22,7 @@ export default function BrandStory() {
             <article
               tabIndex={0}
               role="region"
-              aria-label="הפילוסופיה והחזון - אודות סער איזנבוים"
+              aria-label="מי אני והגישה שלי - סער אילוף כלבים"
               onFocus={(e) => {
                 const target = e.currentTarget;
                 requestAnimationFrame(() => {
@@ -33,29 +33,28 @@ export default function BrandStory() {
                   });
                 });
               }}
-              className="rounded-3xl p-4 sm:p-6 -mx-2 sm:-mx-6 scroll-my-[24vh] transition-all focus:outline-none"
+              className="rounded-3xl p-5 sm:p-6 -mx-2 sm:-mx-6 scroll-my-[24vh] transition-all focus:outline-none"
             >
               {/* Tag */}
               <div className="mb-6">
-                <GoldUnderlineKicker>הפילוסופיה והחזון</GoldUnderlineKicker>
+                <GoldUnderlineKicker>מי אני והגישה שלי</GoldUnderlineKicker>
               </div>
 
               {/* Main Headline */}
               <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-cream)] leading-tight mb-6">
-                אילוף, תקשורת, תוצאות – עם יחס אישי לכל כלב ולכל משפחה
+                אילוף, תקשורת, תוצאות - בגובה העיניים ועם גבולות ברורים
               </h2>
 
-              {/* Paragraphs (Direct from saarWeb AboutContainer) */}
-              <div className="space-y-4 text-sm md:text-base text-[var(--color-warm)] font-light leading-relaxed mb-8">
+              {/* Paragraphs */}
+              <div className="space-y-4 text-base md:text-[17px] text-[var(--color-cream)]/95 font-normal leading-[1.75] mb-8">
                 <p>
-                  נעים מאוד – אני <strong className="text-[var(--color-gold)] font-medium">סער איזנבוים</strong>. 
-                  מאז ומתמיד הייתי מחובר לעולם הכלבים. מהאהבה – זה הפך למקצוע. אני מאלף כלבים מוסמך, עם ניסיון בעבודה עם כל סוג, גיל, אופי ובעיית התנהגות.
+                  נעים מאוד - אני <strong className="text-[var(--color-gold)] font-medium">סער איזנבוים</strong>. החיבור שלי לכלבים התחיל כאהבה גדולה, והפך למקצוע שלמדתי והתמחיתי בו לעומק. היום אני מאלף כלבים מוסמך בגישה מאוזנת עם 3 שנות ניסיון וליווי של 185+ כלבים - מגורים ועד מקרים מורכבים.
                 </p>
                 <p>
-                  הגישה שלי מבוססת על <strong className="text-[var(--color-cream)] font-medium">תקשורת ברורה, גבולות והתאמה אישית</strong> לכל כלב ולכל משפחה – אין אצלנו ״Copy-Paste״. כי כל אילוף הוא מסע משותף של הבנה, ביטחון וצמיחה אמיתית לשני הצדדים.
+                  הגישה שלי מבוססת על תקשורת ברורה, גבולות והתאמה אישית לכל כלב ולכל משפחה. הבית הוא מקדש של רוגע ומסגרת, וגבול ברור מייצר חופש עתידי - גם לכלב וגם לכם.
                 </p>
                 <p>
-                  עם השנים הקמתי במושב מיטב <strong className="text-[var(--color-cream)] font-medium">פנסיון חופשה ואילוף בוטיקי</strong>, שבו הכלבים נהנים גם מחופשה רגועה ובטוחה וגם מתהליך למידה ממוקד. הם משחקים, נחים בתאים ממוזגים ומאווררים, עובדים – וחוזרים הביתה רגועים ומאוזנים יותר.
+                  בנוסף לעבודה בשטח ובבתי הלקוחות, הקמתי במושב מיטב פנסיון חופשה ואילוף בוטיקי שמשמש כמרחב משלים לתהליכי אילוף ושהות בטוחה ומפוקחת.
                 </p>
               </div>
 
@@ -76,18 +75,18 @@ export default function BrandStory() {
                     <Heart className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="serif text-lg font-bold text-[var(--color-cream)]">100% יחס אישי</div>
-                    <div className="text-xs text-[var(--color-warm)]">אין &quot;Copy-Paste&quot;</div>
+                    <div className="serif text-lg font-bold text-[var(--color-cream)]">3 שנות ניסיון</div>
+                    <div className="text-xs text-[var(--color-warm)]">185+ כלבים שליוויתי</div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 col-span-2 sm:col-span-1">
                   <div className="w-10 h-10 rounded-full bg-[var(--color-gold)]/15 border border-[var(--color-gold)]/30 flex items-center justify-center text-[var(--color-gold)] shrink-0">
-                    <MapPin className="w-5 h-5" />
+                    <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="serif text-lg font-bold text-[var(--color-cream)]">מושב מיטב</div>
-                    <div className="text-xs text-[var(--color-warm)]">פנסיון ממוזג ומפוקח</div>
+                    <div className="serif text-lg font-bold text-[var(--color-cream)]">מגורים ועד מקרי קצה</div>
+                    <div className="text-xs text-[var(--color-warm)]">ניסיון בכל רמות המורכבות</div>
                   </div>
                 </div>
               </div>
@@ -108,8 +107,8 @@ export default function BrandStory() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-deep-bg)]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-5 right-5 left-5 text-right">
-                  <div className="serif text-lg font-bold text-white">סער איזנבוים</div>
-                  <div className="text-xs text-[var(--color-gold)]">מאלף ומטפל התנהגותי מוסמך</div>
+                  <div className="serif text-lg font-bold text-white">סער אילוף כלבים</div>
+                  <div className="text-xs text-[var(--color-gold)]">מאלף כלבים מוסמך בגישה מאוזנת</div>
                 </div>
               </div>
 

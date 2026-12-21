@@ -10,6 +10,7 @@ import FAQAccordion from "./components/FAQAccordion";
 import QuickBookingCard from "./components/QuickBookingCard";
 import MainFooter from "./components/MainFooter";
 import FloatingSpeedDial from "./components/FloatingSpeedDial";
+import WebMcpTools from "./components/WebMcpTools";
 
 export default function Home() {
   return (
@@ -52,6 +53,9 @@ export default function Home() {
 
       {/* 11. Floating Quick Action Speed Dial */}
       <FloatingSpeedDial />
+
+      {/* 12. WebMCP Agent Tool Registration */}
+      <WebMcpTools />
     </div>
   );
 }

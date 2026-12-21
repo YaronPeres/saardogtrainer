@@ -1,64 +1,78 @@
 "use client";
 
 import { useState } from "react";
-import Script from "next/script";
 import { ChevronDown } from "lucide-react";
 import { GoldUnderlineKicker, ScrollReveal } from "./ScrollMotion";
 
 interface FAQItem {
   id: string;
   question: string;
-  answer: string;
+  answers: string[];
 }
 
 const FAQ_LIST: FAQItem[] = [
   {
     id: "faq-1",
     question: "איך מתחילים תהליך אילוף?",
-    answer:
-      "מגיע לאבחון, מגדירים מטרות ובונים תוכנית אישית. יוצאים עם משימות כבר מהמפגש הראשון וסיכום כתוב + וידאו. קובעים לוחות זמנים קצרים לעדכונים ולתרגולים.",
+    answers: [
+      "מתחילים בשיחה טלפונית קצרה לתיאום ציפיות ובדיקת התאמה.",
+      "לאחר מכן אני מגיע לפגישת אבחון מקיפה בביתכם (בתשלום, שעה-שעה וחצי), מגדירים מטרות ובונים תוכנית אישית. יוצאים עם משימות כבר מהמפגש הראשון וסיכום כתוב + וידאו.",
+    ],
   },
   {
     id: "faq-2",
     question: "כמה זמן לוקח האילוף?",
-    answer:
-      "אילוף בפנסיון: כ־4 שבועות בממוצע, בהתאם לכלב ולמטרות. אילוף בבית: משמעת בסיסית חודש–חודשיים; בעיות מורכבות יותר כמה חודשים. ההתקדמות תלויה בתרגול היומי שלכם.",
+    answers: [
+      "אילוף בפנסיון: כ־4 שבועות בממוצע, בהתאם לכלב ולמטרות.",
+      "אילוף בבית: משמעת בסיסית חודש-חודשיים; בעיות מורכבות יותר כמה חודשים. ההתקדמות תלויה בתרגול היומי שלכם.",
+    ],
   },
   {
     id: "faq-3",
     question: "איך אני פותר בעיות התנהגות?",
-    answer:
-      "אבחון שורש הבעיה, תוכנית עבודה אישית וניהול סביבה. תרגול מעשי עם הכלב והדרכה לכם עד יציבות בשטח. עובד בגישה מאוזנת; זה מסלול נפרד מאילוף מתקדם.",
+    answers: [
+      "אני לא מחפש \"לכבות שריפות\" נקודתיות. בדרך כלל בעלי כלבים מגיעים עם הסימפטום שמפריע להם ביום-יום, אבל המטרה שלי היא לפתור את שורש הבעיה שמייצרת אותו.",
+      "באבחון אני ממפה מה עומד מאחורי ההתנהגות (התנהלות הבעלים, אופי הכלב, התנהגות נרכשת או גנטיקה), בונה תוכנית עבודה אישית וניהול סביבה, ומלווה אתכם בתרגול מעשי עד ליציבות בשטח.",
+    ],
   },
   {
     id: "faq-4",
     question: "מה נדרש מכם כבעלים?",
-    answer:
-      "תרגול יומי של 15–20 דקות, עקביות בבית ובטיולים, ושכל בני הבית יפעלו אותו דבר. אני מספק משימות ברורות וסרטוני הדגמה.",
+    answers: [
+      "תרגול יומיומי בהתאם להנחיות שאני נותן, עקביות בבית ובטיולים, ושכל בני הבית יפעלו באותה צורה.",
+      "חשוב להבין שהתוצאות בסוף תלויות בכם וביישום שלכם בשגרה - אני שם כדי ללוות, להכווין ולדייק אתכם בכל שלב.",
+    ],
   },
   {
     id: "faq-5",
     question: "מה כולל פנסיון חופשה ואילוף?",
-    answer:
-      "חצר מגודרת, מנוחה בכלובי אילוף ממוזגים (כלוב אילוף = מרחב מנוחה ולמידה בטוח), מצלמות פיקוח, יציאות מסודרות ומשחק. תוכנית אילוף יומית, עדכון יומי ותיעוד. שני מפגשים אצלנו ומפגש סיכום בבית.",
+    answers: [
+      "חצר גדולה ומגודרת, תיחום והפרדה מלאה בין כלבים, מנוחה בכלובי אילוף ממוזגים (מרחב מנוחה ולמידה בטוח), מצלמות פיקוח, יציאות מסודרות, טיולים ומשחק.",
+      "במסלול אילוף בפנסיון: תוכנית אילוף יומית, עדכון יומי ותיעוד, שני מפגשים אצלי, מפגש סיכום בבית והמשך ליווי לשימור התוצאות.",
+    ],
   },
   {
     id: "faq-6",
     question: "מה הם תנאי הקבלה?",
-    answer:
+    answers: [
       "חובה חיסונים עדכניים לכלב לפני כניסה לאילוף או לפנסיון. מבצעים אבחון ואפיון כדי להתאים מסלול בטוח ומדויק.",
+    ],
   },
   {
     id: "faq-7",
     question: "באיזה אזור אני עובד?",
-    answer:
-      "אני מגיע לבית הלקוח בגלבוע, עפולה, עמק יזרעאל, מגידו ובית שאן. לפנסיון חופשה ואילוף מגיעים אליי גם מחיפה ומהמרכז בתיאום. הפנסיון נמצא במושב מיטב.",
+    answers: [
+      "אני מגיע לבית הלקוח בגלבוע, עפולה, עמק יזרעאל, מגידו, בית שאן, יקנעם וטבעון.",
+      "לפנסיון חופשה ואילוף במושב מיטב מגיעים אליי גם מחיפה ומהמרכז בתיאום מראש.",
+    ],
   },
   {
     id: "faq-8",
     question: "כמה עולה אילוף כלבים או פנסיון אילוף בצפון?",
-    answer:
-      "העלות מותאמת באופן אישי לפי המסלול המתאים לכם ולכלב: אילוף בבית הלקוח, חינוך גורים, פנסיון בוטיק יומי או פנסיון אילוף אינטנסיבי (Board & Train). הצעת המחיר ניתנת לאחר שיחת אבחון ראשונית ללא התחייבות, כדי לבנות תוכנית ממוקדת שתשיג תוצאה יציבה בלי שיעורים מיותרים. בפנסיון נגבית מקדמה של 15% להבטחת המקום, ותנאי התשלום גמישים ונוחים.",
+    answers: [
+      "העלות מותאמת באופן אישי לפי המסלול המתאים לכם ולכלב. פגישת אבחון ראשונית היא בתשלום (שעה-שעה וחצי), שלאחריה ניתנת הצעת מחיר ממוקדת לתהליך כולו.",
+      "בפנסיון נגבית מקדמה של 15% להבטחת המקום, ותנאי התשלום גמישים ונוחים.",
+    ],
   },
 ];
 
@@ -78,7 +92,7 @@ export default function FAQAccordion() {
       name: item.question,
       acceptedAnswer: {
         "@type": "Answer",
-        text: item.answer,
+        text: item.answers.join(" "),
       },
     })),
   };
@@ -89,9 +103,8 @@ export default function FAQAccordion() {
       className="py-20 md:py-28 bg-[var(--color-cream)] border-t border-[var(--color-border-soft)]"
       aria-label="שאלות נפוצות ותשובות"
     >
-      {/* FAQPage JSON-LD Script */}
-      <Script
-        id="faq-jsonld"
+      {/* FAQPage JSON-LD Script (SSR) */}
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
@@ -105,7 +118,7 @@ export default function FAQAccordion() {
           <h2 className="serif text-3xl md:text-5xl font-bold text-[var(--color-brown-deepest)] mb-4">
             שאלות נפוצות ותשובות
           </h2>
-          <p className="text-base md:text-lg text-[var(--color-brown)] font-light leading-relaxed">
+          <p className="text-base md:text-lg text-[var(--color-brown)] font-normal leading-[1.75]">
             כל מה שחשוב לדעת לפני שמתחילים תהליך אילוף או שוהים בפנסיון הבוטיק.
           </p>
         </ScrollReveal>
@@ -131,7 +144,7 @@ export default function FAQAccordion() {
                   aria-controls={`faq-answer-${item.id}`}
                   className="w-full text-right p-5 md:p-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brown)] focus-visible:ring-inset rounded-2xl"
                 >
-                  <span className="serif text-base md:text-lg font-bold text-[var(--color-brown-deepest)]">
+                  <span className="serif text-lg font-bold text-[var(--color-brown-deepest)] leading-snug">
                     {item.question}
                   </span>
                   <div
@@ -150,9 +163,11 @@ export default function FAQAccordion() {
                     id={`faq-answer-${item.id}`}
                     role="region"
                     aria-labelledby={`faq-btn-${item.id}`}
-                    className="px-5 pb-6 md:px-6 md:pb-6 pt-1 text-sm md:text-base text-[var(--color-deep)] font-light leading-relaxed border-t border-[var(--color-border-soft)]/60 animate-fadeIn"
+                    className="px-5 pb-6 pt-3.5 md:px-6 md:pb-6 space-y-3 text-base text-[var(--color-deep)] font-normal leading-[1.75] border-t border-[var(--color-border-soft)]/60 animate-fadeIn"
                   >
-                    {item.answer}
+                    {item.answers.map((para, pIdx) => (
+                      <p key={pIdx}>{para}</p>
+                    ))}
                   </div>
                 )}
               </div>
@@ -162,7 +177,7 @@ export default function FAQAccordion() {
 
         {/* Extra Contact Help */}
         <div className="mt-12 text-center">
-          <p className="text-sm text-[var(--color-brown)] mb-3">
+          <p className="text-[15px] text-[var(--color-brown)] font-normal mb-3">
             לא מצאתם תשובה לשאלה שלכם?
           </p>
           <a

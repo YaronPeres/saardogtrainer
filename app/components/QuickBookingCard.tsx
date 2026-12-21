@@ -20,7 +20,7 @@ export default function QuickBookingCard() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    service: "ייעוץ — לא בטוחים",
+    service: "שיחת התאמה — לא בטוחים",
     note: "",
   });
   const [submitted, setSubmitted] = useState(false);
@@ -54,18 +54,18 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
           className="relative overflow-hidden rounded-[24px] md:rounded-[32px] shadow-[0_30px_80px_rgba(40,25,15,0.45)] grid grid-cols-1 md:grid-cols-2 border border-[var(--color-gold)]/20"
           style={{ background: "#482C1A" }}
         >
-          {/* Side 1: Form Column (order-1: right side in RTL) */}
-          <div className="relative z-10 order-1 p-5 sm:p-7 md:p-10 lg:p-12 text-[var(--color-cream)] flex flex-col justify-center">
+            {/* Form Column */}
+          <div className="relative z-10 order-1 p-6 sm:p-7 md:p-10 lg:p-12 text-[var(--color-cream)] flex flex-col justify-center">
             <div className="caption text-[var(--color-gold)] text-[10px] md:text-[11px] mb-3">
-              הזמנה מהירה ויצירת קשר
+              יצירת קשר ותיאום שיחה
             </div>
 
             <h2 className="serif text-[26px] md:text-[34px] lg:text-[38px] leading-[1.1] m-0 mb-3 font-normal text-[var(--color-cream)]">
-              לא בטוחים מאיזה מסלול להתחיל?
+              לא בטוחים מה מתאים לכם?
             </h2>
 
-            <p className="text-[13px] md:text-[14px] leading-[1.6] mb-6 text-[rgba(250,243,234,0.72)] font-light">
-              השאירו פרטים וסער יחזור אליכם בהקדם — או צרו קשר ישיר בוואטסאפ או בטלפון לשיחת ייעוץ ללא כל התחייבות.
+            <p className="text-base leading-[1.75] mb-6 text-[var(--color-cream)]/90 font-normal">
+              השאירו פרטים ואחזור אליכם בהקדם - או צרו קשר ישיר בוואטסאפ או בטלפון לשיחת התאמה קצרה ללא התחייבות (052-8248872).
             </p>
 
             {submitted ? (
@@ -82,8 +82,8 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
                 <div className="serif text-[22px] text-[var(--color-cream)] font-bold">
                   תודה — ההודעה בדרך לסער!
                 </div>
-                <p className="text-xs md:text-sm text-[rgba(250,243,234,0.8)] font-light">
-                  נפתח עבורך חלון וואטסאפ עם הפרטים. נחזור אליך בהקדם האפשרי.
+                <p className="text-[15px] text-[var(--color-cream)]/90 font-normal leading-relaxed">
+                  נפתח עבורך חלון וואטסאפ עם הפרטים. אחזור אליך בהקדם האפשרי.
                 </p>
                 <button
                   type="button"
@@ -94,7 +94,16 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-3" suppressHydrationWarning>
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-3"
+                suppressHydrationWarning
+                {...({
+                  toolname: "request_consultation",
+                  tooldescription:
+                    "תיאום שיחת התאמה קצרה ללא התחייבות עם סער אילוף כלבים (אילוף ביתי, פנסיון אילוף או פנסיון חופשה במושב מיטב)",
+                } as Record<string, string>)}
+              >
                 {/* Honeypot field for spam prevention */}
                 <div
                   aria-hidden="true"
@@ -125,6 +134,7 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     type="text"
+                    name="name"
                     required
                     aria-label="השם המלא"
                     placeholder="השם המלא *"
@@ -138,6 +148,7 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
                   />
                   <input
                     type="tel"
+                    name="phone"
                     required
                     dir="ltr"
                     aria-label="מספר טלפון"
@@ -155,6 +166,7 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
                 {/* Row 2: Service Selection */}
                 <div className="relative">
                   <select
+                    name="service"
                     aria-label="בחירת שירות מבוקש"
                     value={formData.service}
                     onChange={(e) =>
@@ -163,13 +175,15 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
                     suppressHydrationWarning
                     className="w-full appearance-none bg-white/95 text-[var(--color-brown-deepest)] rounded-xl ps-5 pe-12 py-3 text-[14px] outline-none focus:ring-2 focus:ring-[var(--color-gold)] transition cursor-pointer"
                   >
-                    <option value="ייעוץ — לא בטוחים">ייעוץ כללי — לא בטוחים</option>
-                    <option value="אילוף ביתי">אילוף ביתי (בסביבה הטבעית)</option>
-                    <option value="אילוף בפנסיון">אילוף בפנסיון (מושב מיטב)</option>
-                    <option value="פנסיון חופשה">פנסיון חופשה (ממוזג ומפוקח)</option>
-                    <option value="חינוך גורים">חינוך גורים וגמילה</option>
-                    <option value="פתרון בעיות התנהגות">פתרון בעיות התנהגות (חרדות / תוקפנות)</option>
-                    <option value="הכנה ללידה והתאמת כלב">הכנה ללידה / התאמת כלב למשפחה</option>
+                    <option value="שיחת התאמה — לא בטוחים">שיחת התאמה — לא בטוחים</option>
+                    <option value="אילוף ביתי (תהליך יד ביד)">אילוף ביתי (תהליך יד ביד)</option>
+                    <option value="פנסיון אילוף אצלכם בבית">פנסיון אילוף אצלכם בבית</option>
+                    <option value="אילוף בפנסיון (אצלי במושב מיטב)">אילוף בפנסיון (אצלי במושב מיטב)</option>
+                    <option value="פנסיון בוטיק לחופשה">פנסיון בוטיק לחופשה</option>
+                    <option value="חינוך גורים">חינוך גורים</option>
+                    <option value="פתרון בעיות התנהגות">פתרון בעיות התנהגות</option>
+                    <option value="הכנה ללידה (וליווי לאחר הלידה)">הכנה ללידה (וליווי לאחר הלידה)</option>
+                    <option value="התאמת כלב למשפחה">התאמת כלב למשפחה</option>
                   </select>
                   <ChevronDown
                     size={18}
@@ -182,6 +196,7 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
                 {/* Row 3: Notes */}
                 <input
                   type="text"
+                  name="note"
                   aria-label="הערות על הכלב או האתגר"
                   placeholder="כמה מילים על הכלב או האתגר (אופציונלי)"
                   value={formData.note}
@@ -202,7 +217,7 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
                       "linear-gradient(135deg, var(--color-gold-soft) 0%, var(--color-gold) 100%)",
                   }}
                 >
-                  <span>שליחת פנייה לסער</span>
+                  <span>לתיאום שיחת התאמה</span>
                   <ArrowLeft size={16} className="rtl:rotate-0" />
                 </button>
 
@@ -230,7 +245,7 @@ ${formData.note ? `הערות נוספות: ${formData.note}` : ""}`;
                     className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] border border-[var(--color-gold)]/50 text-[var(--color-gold)] hover:bg-[var(--color-gold)]/10 transition"
                   >
                     <Phone size={15} />
-                    <span dir="ltr" className="tnum">052-824-8872</span>
+                    <span dir="ltr" className="tnum">052-8248872</span>
                   </a>
                 </div>
 

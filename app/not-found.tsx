@@ -7,9 +7,9 @@ import MainFooter from "./components/MainFooter";
 import FloatingSpeedDial from "./components/FloatingSpeedDial";
 
 export const metadata: Metadata = {
-  title: "העמוד לא נמצא (404) | סער מאלף כלבים",
+  title: "העמוד לא נמצא (404) | סער אילוף כלבים",
   description:
-    "העמוד שחיפשת לא נמצא. חזרו לדף הבית של סער מאלף כלבים ופנסיון בוטיק במושב מיטב, עפולה והעמקים.",
+    "העמוד שחיפשת לא נמצא. חזרו לדף הבית של סער אילוף כלבים ופנסיון בוטיק במושב מיטב, עפולה והעמקים.",
 };
 
 const WHATSAPP_URL =
@@ -98,7 +98,7 @@ export default function NotFound() {
                     className="inline-flex items-center gap-1.5 hover:text-[var(--color-brown-deepest)] transition-colors"
                   >
                     <Phone className="w-4 h-4 text-[var(--color-gold)]" aria-hidden="true" />
-                    <span dir="ltr" className="tnum">052-824-8872</span>
+                    <span dir="ltr" className="tnum">052-8248872</span>
                   </a>
                   <Link
                     href="/#faq"

@@ -81,14 +81,14 @@ export default function MainFooter() {
               <div className="relative w-12 h-12 rounded-full overflow-hidden bg-white/10 p-1 border border-[var(--color-gold)]/40">
                 <Image
                   src="/logo2.webp"
-                  alt="סער איזנבוים מאלף כלבים לוגו"
+                  alt="סער אילוף כלבים לוגו"
                   fill
                   className="object-contain"
                 />
               </div>
               <div>
-                <span className="serif text-xl font-bold tracking-wide text-white block">
-                  סער איזנבוים
+                <span className="serif text-lg font-bold tracking-wide text-white block">
+                  סער אילוף כלבים | Saar Dog Trainer
                 </span>
                 <span className="caption text-[10px] text-[var(--color-gold)]">
                   אילוף כלבים & פנסיון בוטיק
@@ -97,8 +97,7 @@ export default function MainFooter() {
             </div>
 
             <p className="text-xs md:text-sm text-[var(--color-warm)] font-light leading-relaxed max-w-sm">
-              מתמחה באילוף כלבים, חינוך גורים, טיפול בבעיות התנהגות ופנסיון חופשה ואילוף ממוזג ומפוקח במושב מיטב. 
-              תהליך מקצועי ומותאם אישית לכל כלב.
+              מתמחה באילוף כלבים, חינוך גורים, טיפול בבעיות התנהגות ופנסיון חופשה ואילוף ביתי ומפוקח במושב מיטב. תהליך מקצועי ומותאם אישית לכל כלב.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
@@ -150,32 +149,32 @@ export default function MainFooter() {
             <ul className="space-y-2 text-xs md:text-sm text-[var(--color-warm)] font-light">
               <li>
                 <a href="/#services" className="hover:text-[var(--color-gold)] transition-colors">
-                  אילוף ביתי
+                  אילוף ביתי (תהליך יד ביד)
                 </a>
               </li>
               <li>
                 <a href="/#services" className="hover:text-[var(--color-gold)] transition-colors">
-                  אילוף בפנסיון במושב מיטב
+                  פנסיון אילוף אצלכם בבית
                 </a>
               </li>
               <li>
                 <a href="/#services" className="hover:text-[var(--color-gold)] transition-colors">
-                  פנסיון חופשה (ממוזג ומפוקח)
+                  אילוף בפנסיון (מושב מיטב)
                 </a>
               </li>
               <li>
                 <a href="/#services" className="hover:text-[var(--color-gold)] transition-colors">
-                  חינוך גורים ובעיות התנהגות
+                  פנסיון בוטיק לחופשה
+                </a>
+              </li>
+              <li>
+                <a href="/#services" className="hover:text-[var(--color-gold)] transition-colors">
+                  חינוך גורים ופתרון בעיות התנהגות
                 </a>
               </li>
               <li>
                 <a href="/#services" className="hover:text-[var(--color-gold)] transition-colors">
                   הכנה ללידה והתאמת כלב למשפחה
-                </a>
-              </li>
-              <li>
-                <a href="/#services" className="hover:text-[var(--color-gold)] transition-colors">
-                  אילוף מתקדם
                 </a>
               </li>
             </ul>
@@ -192,6 +191,7 @@ export default function MainFooter() {
               <li>עפולה והגלבוע</li>
               <li>עמק יזרעאל</li>
               <li>מגידו ובית שאן</li>
+              <li>יקנעם וטבעון</li>
               <li>חיפה והמרכז (בתיאום)</li>
             </ul>
           </div>
@@ -208,7 +208,7 @@ export default function MainFooter() {
                 className="flex items-center gap-2 hover:text-[var(--color-gold)] transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-[var(--color-gold)] shrink-0" />
-                <span dir="ltr">052-824-8872</span>
+                <span dir="ltr">052-8248872</span>
               </a>
 
               <a
@@ -247,9 +247,23 @@ export default function MainFooter() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[var(--color-warm)] font-light">
           <div>
-            © <span suppressHydrationWarning>{currentYear}</span> סער איזנבוים – מאלף כלבים ופנסיון בוטיק. כל הזכויות שמורות.
+            © <span suppressHydrationWarning>{currentYear}</span> סער אילוף כלבים | Saar Dog Trainer. כל הזכויות שמורות.
           </div>
-          <div className="flex items-center gap-2.5 text-[11px] text-[rgba(250,243,234,0.7)]">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 text-[11px] text-[rgba(250,243,234,0.7)]">
+            <Link
+              href="/about/"
+              className="hover:text-[var(--color-gold)] transition-colors underline-offset-4 hover:underline"
+            >
+              אודות
+            </Link>
+            <span className="opacity-40">•</span>
+            <Link
+              href="/contact/"
+              className="hover:text-[var(--color-gold)] transition-colors underline-offset-4 hover:underline"
+            >
+              יצירת קשר
+            </Link>
+            <span className="opacity-40">•</span>
             <Link
               href="/terms/"
               className="hover:text-[var(--color-gold)] transition-colors underline-offset-4 hover:underline"

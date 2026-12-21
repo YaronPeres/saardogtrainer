@@ -1,0 +1,57 @@
+# ==========================================================
+# Saar Dog Trainer — Hostinger (LiteSpeed / Apache) Config
+# ==========================================================
+Options -Indexes
+DirectoryIndex index.html
+
+AddType text/plain .txt
+AddType text/markdown .md
+AddType application/json .json
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Allow access to /.well-known/ (e.g., MCP server card)
+  RewriteRule ^\.well-known/ - [L]
+
+  # Flag homepage requests for RFC 8288 Link header
+  RewriteCond %{REQUEST_URI} ^/(index(\.html)?)?$ [NC]
+  RewriteRule ^ - [E=IS_HOMEPAGE:1]
+
+  # Serve clean Markdown when an AI agent requests Accept: text/markdown on / or /index
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} ^/(index(\.html)?)?$ [NC]
+  RewriteRule ^ index.md [L,T=text/markdown;charset=utf-8,E=IS_HOMEPAGE:1]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # RFC 8288 Link header + Vary: Accept on homepage
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\"" env=IS_HOMEPAGE
+  Header always append Vary "Accept" env=IS_HOMEPAGE
+
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\"" env=REDIRECT_IS_HOMEPAGE
+  Header always append Vary "Accept" env=REDIRECT_IS_HOMEPAGE
+
+  <Files "llms.txt">
+    Header always set Content-Type "text/plain; charset=utf-8"
+  </Files>
+
+  <Files "index.md">
+    Header always set Content-Type "text/markdown; charset=utf-8"
+    Header always set Vary "Accept"
+    Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\""
+  </Files>
+
+  <FilesMatch "\.json$">
+    Header always set Content-Type "application/json; charset=utf-8"
+  </FilesMatch>
+
+  <Files "server-card.json">
+    Header always set Content-Type "application/json; charset=utf-8"
+    Header always set Access-Control-Allow-Origin "*"
+  </Files>
+</IfModule>
+
+ErrorDocument 404 /404.html

@@ -291,7 +291,7 @@ export default function Header({ onBookClick, overlayHero = false }: HeaderProps
                 >
                   <Image
                     src="/logo.webp"
-                    alt="לוגו סער מאלף כלבים"
+                    alt="לוגו סער אילוף כלבים"
                     width={92}
                     height={92}
                     priority
@@ -335,7 +335,7 @@ export default function Header({ onBookClick, overlayHero = false }: HeaderProps
               <div className="flex items-center gap-2 shrink-0">
                 <a
                   href="tel:0528248872"
-                  aria-label="חיוג ישיר לסער 052-824-8872"
+                  aria-label="חיוג ישיר לסער 052-8248872"
                   className="hidden xl:flex w-9 h-9 rounded-full items-center justify-center text-[var(--color-brown)] hover:bg-[var(--color-warm)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brown)]"
                 >
                   <Phone size={18} strokeWidth={1.5} aria-hidden="true" />
@@ -356,7 +356,7 @@ export default function Header({ onBookClick, overlayHero = false }: HeaderProps
                   onClick={() => handleLinkClick("#contact", true)}
                   className="btn btn-primary !py-2.5 !px-5 !text-[13px]"
                 >
-                  תיאום אבחון
+                  תיאום שיחת התאמה
                 </a>
               </div>
             </div>
@@ -413,7 +413,7 @@ export default function Header({ onBookClick, overlayHero = false }: HeaderProps
               className="btn btn-primary justify-center w-full"
             >
               <CalendarCheck size={16} aria-hidden="true" />
-              <span>תיאום אבחון</span>
+              <span>תיאום שיחת התאמה</span>
             </a>
             <a
               href={WHATSAPP_URL}
@@ -429,7 +429,7 @@ export default function Header({ onBookClick, overlayHero = false }: HeaderProps
               className="text-center text-[14px] text-[var(--color-text-secondary)] tnum"
               dir="ltr"
             >
-              052-824-8872
+              052-8248872
             </a>
           </div>
         </div>

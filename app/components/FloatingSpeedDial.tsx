@@ -89,14 +89,14 @@ export default function FloatingSpeedDial() {
           {/* Action 2: Phone call */}
           <a
             href="tel:0528248872"
-            aria-label="חיוג טלפוני ישיר לסער 052-824-8872"
+            aria-label="חיוג טלפוני ישיר לסער 052-8248872"
             className="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white text-[var(--color-brown-deepest)] shadow-lg hover:shadow-xl border border-[var(--color-border-soft)] hover:bg-[var(--color-warm)] transition-all group"
           >
             <div className="w-8 h-8 rounded-full bg-[var(--color-brown)] text-white flex items-center justify-center shadow-xs">
               <Phone className="w-4 h-4" />
             </div>
             <span className="text-xs font-semibold whitespace-nowrap pl-1">
-              חיוג 052-824-8872
+              חיוג 052-8248872
             </span>
           </a>
 
